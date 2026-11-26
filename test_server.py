@@ -1,1 +1,0 @@
-python -c "from facet_analyzer import FacetAnalyzer; f=FacetAnalyzer(print,'ollama','Qwen2.5:latest'); print(f.ask('Ответь OK',judges=1))"

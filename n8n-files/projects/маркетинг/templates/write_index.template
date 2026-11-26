@@ -1,8 +1,0 @@
-service:file_write;{1}
-AI
-end
-
-service:index_data
-/home/node/.n8n-files/projects/маркетинг/КАТАЛОГ_СТРАТЕГИЯ/
-/home/node/.n8n-files/projects/маркетинг/индекс_данных.json
-end
