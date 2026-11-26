@@ -1,15 +1,12 @@
 ﻿# === WHITELIST: игнорируем С, кроме явно разрешённого ===
 
-# локируем всё в корне и подпапках
 /*
 
-# азрешаем только упакованную структуру
 !/core/
 !/scenarios/
 !/examples/
 !/docs/
 
-# Служебные файлы репозитория
 !/.gitignore
 !/README.md
 !/LICENSE
@@ -18,7 +15,6 @@
 !/docker-compose.yml
 !/Dockerfile.ai_server
 
-# нутри разрешённых папок игнорируем мусор
 __pycache__/
 *.py[cod]
 *.log
