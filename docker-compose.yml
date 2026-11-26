@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  # ============================================
+  # n8n — оркестратор workflow
+  # ============================================
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: alles_n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=admin
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      - WEBHOOK_URL=http://localhost:5678/
+      - GENERIC_TIMEZONE=Europe/Moscow
+      # Пути внутри контейнера
+      - PROJECT_ROOT=/home/node/.n8n-files
+      - PROJECTS_ROOT=/home/node/.n8n-files/projects
+    volumes:
+      - ./n8n-data:/home/node/.n8n
+      - ./n8n-files:/home/node/.n8n-files
+      - ./core/n8n/templates:/home/node/.n8n-files/projects/маркетинг/templates
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - alles_net
+
+  # ============================================
+  # AI-сервер (FastAPI)
+  # ============================================
+  ai_server:
+    build:
+      context: .
+      dockerfile: Dockerfile.ai_server
+    container_name: alles_ai_server
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./core/ai_server:/app
+      - ./n8n-files:/app/n8n-files
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - alles_net
+
+  # ============================================
+  # Crawl4AI — веб-краулер
+  # ============================================
+  crawl4ai:
+    image: unclecode/crawl4ai:latest
+    container_name: alles_crawl4ai
+    restart: unless-stopped
+    ports:
+      - "11235:11235"
+    environment:
+      - CRAWL4AI_API_TOKEN=${CRAWL4AI_API_TOKEN}
+    networks:
+      - alles_net
+
+networks:
+  alles_net:
+    driver: bridge
