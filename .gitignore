@@ -4,6 +4,8 @@
 
 !/core/
 !/scenarios/
+!/scenarios/**/*.xlsx
+!/scenarios/**/*.docx
 !/examples/
 !/docs/
 
