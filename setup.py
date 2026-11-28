@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""
+setup.py — автоустановка AI Reasoning Engine.
+Заменяет start.bat и start.sh. Один файл для всех платформ.
+"""
+
+import os
+import sys
+import time
+import shutil
+import subprocess
+import webbrowser
+from pathlib import Path
+
+ROOT = Path(__file__).parent.resolve()
+
+
+def run(cmd, check=False, capture=False):
+    """Запускает команду и возвращает результат."""
+    try:
+        result = subprocess.run(
+            cmd, shell=True,
+            capture_output=capture,
+            text=True,
+            timeout=300
+        )
+        if check and result.returncode != 0:
+            return False
+        return result.returncode == 0
+    except Exception:
+        return False
+
+
+def check_port(url, timeout=2):
+    """Проверяет, доступен ли URL."""
+    try:
+        import urllib.request
+        urllib.request.urlopen(url, timeout=timeout)
+        return True
+    except Exception:
+        return False
+
+
+def main():
+    print()
+    print("=" * 50)
+    print("  AI REASONING ENGINE - АВТОУСТАНОВКА")
+    print("=" * 50)
+    print()
+
+    # [1/9] Docker
+    print("[1/9] Проверяю Docker Desktop...")
+    if not run("docker ps", capture=True):
+        print("  [!] Docker не запущен. Открываю Docker Desktop...")
+        if sys.platform == "win32":
+            os.startfile("C:\\Program Files\\Docker\\Docker Desktop.exe")
+        elif sys.platform == "darwin":
+            run("open -a Docker")
+        else:
+            print("  [!] Запустите Docker Desktop вручную.")
+            sys.exit(1)
+
+        print("  [~] Жду запуска Docker...")
+        for i in range(60):
+            time.sleep(5)
+            if run("docker ps", capture=True):
+                break
+            print(f"  [~] Жду... ({(i + 1) * 5} сек)")
+        else:
+            print("  [!] Docker не запустился за 5 минут.")
+            sys.exit(1)
+    print("  [+] Docker готов.")
+
+    # [2/9] Python (мы уже в Python, но проверим версию)
+    print()
+    print("[2/9] Проверяю Python...")
+    print(f"  [+] Python {sys.version.split()[0]}")
+
+    # [3/9] .env
+    print()
+    print("[3/9] Настраиваю окружение...")
+    env_file = ROOT / ".env"
+    if not env_file.exists():
+        example = ROOT / ".env.example"
+        if example.exists():
+            shutil.copy(example, env_file)
+            print("  [+] Создан .env из шаблона.")
+            print("  [!] Отредактируйте .env и укажите LLM-провайдер:")
+            print("      OLLAMA_MODEL=qwen2.5:7b")
+            print("      или OPENROUTER_API_KEY=ваш_ключ")
+        else:
+            print("  [!] .env.example не найден!")
+            sys.exit(1)
+    else:
+        print("  [+] .env уже существует.")
+
+    # [4/9] Python-зависимости
+    print()
+    print("[4/9] Проверяю Python-зависимости AI-сервера...")
+    try:
+        import fastapi
+        print("  [+] Зависимости уже установлены.")
+    except ImportError:
+        print("  [~] Устанавливаю requirements.txt (1-2 минуты)...")
+        req = ROOT / "requirements.txt"
+        if req.exists():
+            if not run(f"{sys.executable} -m pip install -r {req}"):
+                print("  [!] Ошибка установки зависимостей.")
+                sys.exit(1)
+            print("  [+] Зависимости установлены.")
+        else:
+            print("  [!] requirements.txt не найден.")
+
+    # [5/9] Ollama
+    print()
+    print("[5/9] Проверяю Ollama...")
+    if not shutil.which("ollama"):
+        print("  [!] Ollama не найден. Не критично — можно использовать")
+        print("      облачные провайдеры (OpenRouter, Groq, Cloudflare).")
+        print("      Установка: https://ollama.com/download")
+    else:
+        if not check_port("http://localhost:11434/api/tags"):
+            print("  [~] Запускаю Ollama в фоне...")
+            if sys.platform == "win32":
+                subprocess.Popen(
+                    ["C:\\Program Files\\Ollama\\Ollama.exe"],
+                    creationflags=subprocess.DETACHED_PROCESS
+                )
+            else:
+                subprocess.Popen(["ollama", "serve"])
+            time.sleep(3)
+        print("  [+] Ollama работает.")
+
+    # [6/9] Docker stack
+    print()
+    print("[6/9] Запускаю n8n и Crawl4AI в Docker...")
+    run("docker compose down")  # Удаляем старые контейнеры
+    if not run("docker compose up -d"):
+        print("  [!] Ошибка запуска docker compose.")
+        sys.exit(1)
+    print("  [+] Контейнеры запущены.")
+
+    # [7/9] Ожидание n8n
+    print()
+    print("[7/9] Жду готовности n8n...")
+    for i in range(24):
+        time.sleep(5)
+        if check_port("http://localhost:5678/healthz"):
+            print("  [+] n8n готов.")
+            break
+        print(f"  [~] n8n запускается... ({(i + 1) * 5}/120 сек)")
+    else:
+        print("  [!] n8n не запустился за 2 минуты.")
+        print("  [!] Проверьте: docker compose logs n8n")
+        sys.exit(1)
+
+    # [8/9] ЗАПУСК AI-СЕРВЕРА
+    print()
+    print("[8/9] Запускаю AI-сервер локально (порт 8000)...")
+    ai_dir = ROOT / "core" / "ai_server"
+    if (ai_dir / "ai_server.py").exists():
+        if sys.platform == "win32":
+            subprocess.Popen(
+                [sys.executable, "ai_server.py"],
+                cwd=ai_dir,
+                creationflags=subprocess.CREATE_NEW_CONSOLE
+            )
+        else:
+            subprocess.Popen(
+                [sys.executable, "ai_server.py"],
+                cwd=ai_dir
+            )
+        print("  [~] Жду готовности AI-сервера (до 30 сек)...")
+        for i in range(6):
+            time.sleep(5)
+            if check_port("http://localhost:8000/health"):
+                print(f"  [+] AI-сервер готов на http://localhost:8000")
+                break
+            print(f"  [~] Жду... ({(i + 1) * 5}/30 сек)")
+        else:
+            print("  [!] AI-сервер не ответил за 30 сек.")
+            print("  [~] Возможно, ещё собирается пул моделей — это нормально.")
+            print("  [~] Проверьте окно AI Server через 1-2 минуты.")
+    else:
+        print("  [!] ai_server.py не найден в core/ai_server/")
+
+    # [9/9] Рабочие папки + файлы + браузер
+    print()
+    print("[9/9] Настраиваю проект...")
+    input_dir = ROOT / "n8n-files" / "projects" / "маркетинг" / "input"
+    catalog_dir = ROOT / "n8n-files" / "projects" / "маркетинг" / "КАТАЛОГ_СТРАТЕГИЯ"
+    input_dir.mkdir(parents=True, exist_ok=True)
+    catalog_dir.mkdir(parents=True, exist_ok=True)
+
+    scenario = ROOT / "scenarios" / "marketing" / "b2b_base" / "scenario.txt"
+    if scenario.exists():
+        shutil.copy(scenario, input_dir)
+        print("  [+] scenario.txt скопирован.")
+
+    yaml_file = ROOT / "examples" / "furniture_factory" / "input" / "глава_000.yaml"
+    if yaml_file.exists():
+        shutil.copy(yaml_file, catalog_dir)
+        print("  [+] глава_000.yaml скопирована.")
+
+    webbrowser.open("http://localhost:5678")
+
+    print()
+    print("=" * 50)
+    print("  УСТАНОВКА ЗАВЕРШЕНА!")
+    print("=" * 50)
+    print()
+    print("  n8n:         http://localhost:5678")
+    print("  Логин:       admin")
+    print("  Пароль:      admin")
+    print("  AI-сервер:   http://localhost:8000")
+    print("  Ollama:      http://localhost:11434")
+    print()
+    print("  СЛЕДУЮЩИЙ ШАГ:")
+    print("  1. В n8n нажмите '+' (создать workflow)")
+    print("  2. Перетащите файл core/n8n/master_workflow.json в окно")
+    print("  3. Нажмите 'Execute Workflow'")
+    print()
+    print("  Документация: docs/SCENARIO_GUIDE.md")
+    print("=" * 50)
+    print()
+    input("Нажмите Enter для выхода...")
+
+
+if __name__ == "__main__":
+    main()

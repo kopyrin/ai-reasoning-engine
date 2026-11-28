@@ -10,12 +10,13 @@
 !/docs/
 
 !/.gitignore
-!/README.md
+!/README_v1.md
 !/LICENSE
 !/requirements.txt
 !/.env.example
 !/docker-compose.yml
-!/Dockerfile.ai_server
+!start.bat
+!start.sh
 
 __pycache__/
 *.py[cod]

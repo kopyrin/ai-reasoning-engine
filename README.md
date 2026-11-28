@@ -71,18 +71,12 @@
 
 ### Одна команда — и всё работает
 
-**Windows:**
 ```
 git clone https://github.com/kopyrin/ai-reasoning-engine.git
 cd ai-reasoning-engine
-start.bat
+python setup.py
 ```
-**Linux/Mac:**
-```
-git clone https://github.com/kopyrin/ai-reasoning-engine.git
-cd ai-reasoning-engine
-./start.sh
-```
+
 
 Скрипт сам:
 - Проверит, что Docker Desktop запущен (и запустит, если нет)
@@ -122,6 +116,29 @@ cd ai-reasoning-engine
 | `n8n не запустился` | Проверьте: `docker compose logs n8n` |
 | `ollama: command not found` | Установите Ollama или используйте облачный провайдер |
 | Нода Readability не установлена | Установите вручную: Settings → Community Nodes → Install → `n8n-nodes-html-readability` |
+
+### 🌐 Нода Readability (опционально)
+
+Нода `n8n-nodes-html-readability` нужна **только для сценариев с поиском в интернете**. Если вы запускаете сценарий без веб-краулинга — установка не требуется.
+
+**Когда нужна:**
+- Сценарий обращается к Crawl4AI (порт 11235)
+- В цепочке рассуждений есть глава с `service:crawl` или `service:readability`
+
+**Когда не нужна:**
+- Сценарий работает только с локальными данными (YAML, DOCX, Excel)
+- Вы используете только AI-сервер (порт 8000)
+
+**Установка (30 секунд):**
+
+1. Откройте http://localhost:5678
+2. **Instance settings** → **Community Nodes** → **Install**
+3. Введите: `n8n-nodes-html-readability`
+4. Поставьте галочку ☑ "I understand the risks..."
+5. Нажмите **Install**
+6. Перезапустите n8n: `docker compose restart n8n`
+
+После установки нода появится в поиске узлов под именем **Readability**.
 
 ### Локальный запуск AI-сервера (вручную)
 
