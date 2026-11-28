@@ -69,7 +69,7 @@ echo ""
 echo "[7/9] Жду готовности n8n..."
 WAITED=0
 while [ $WAITED -lt 120 ]; do
-    if curl -s -o /dev/null -w "%{http_code}" http://localhost:5678/healthz | grep -q "200"; then
+    if curl -s -o /dev/null -w "%{http_code}" http://localhost:5678/healthz 2>/dev/null | grep -q "200"; then
         echo "  [+] n8n готов."
         break
     fi
