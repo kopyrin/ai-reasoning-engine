@@ -11,43 +11,20 @@ services:
     ports:
       - "5678:5678"
     environment:
+      - N8N_ONBOARDING_FLOW_DISABLED=true
       - N8N_BASIC_AUTH_ACTIVE=true
       - N8N_BASIC_AUTH_USER=admin
       - N8N_BASIC_AUTH_PASSWORD=admin
       - N8N_HOST=localhost
       - N8N_PORT=5678
       - N8N_PROTOCOL=http
-      - NODE_ENV=production
       - WEBHOOK_URL=http://localhost:5678/
       - GENERIC_TIMEZONE=Europe/Moscow
-      # Пути внутри контейнера
       - PROJECT_ROOT=/home/node/.n8n-files
       - PROJECTS_ROOT=/home/node/.n8n-files/projects
     volumes:
       - ./n8n-data:/home/node/.n8n
       - ./n8n-files:/home/node/.n8n-files
-      - ./core/n8n/templates:/home/node/.n8n-files/projects/маркетинг/templates
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-    networks:
-      - alles_net
-
-  # ============================================
-  # AI-сервер (FastAPI)
-  # ============================================
-  ai_server:
-    build:
-      context: .
-      dockerfile: Dockerfile.ai_server
-    container_name: alles_ai_server
-    restart: unless-stopped
-    ports:
-      - "8000:8000"
-    env_file:
-      - .env
-    volumes:
-      - ./core/ai_server:/app
-      - ./n8n-files:/app/n8n-files
     extra_hosts:
       - "host.docker.internal:host-gateway"
     networks:
