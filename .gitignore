@@ -1,27 +1,46 @@
-﻿# === WHITELIST: игнорируем С, кроме явно разрешённого ===
+﻿# === Секреты ===
+.env
+*.key
+*.pem
 
-/*
+# === Runtime n8n ===
+n8n-data/
+.runtime/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log
+crash.journal
 
-!/core/
-!/scenarios/
-!/scenarios/**/*.xlsx
-!/scenarios/**/*.docx
-!/examples/
-!/docs/
-
-!/.gitignore
-!/README_v1.md
-!/LICENSE
-!/requirements.txt
-!/.env.example
-!/docker-compose.yml
-!start.bat
-!start.sh
-
+# === Python ===
 __pycache__/
 *.py[cod]
-*.log
-.env
-*.docx
-*.xlsx
-*.pdf
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# === Node ===
+node_modules/
+
+# === IDE ===
+.idea/
+.vscode/
+
+# === Артефакты миграции (если остались) ===
+migration_conflicts/
+structure_current.txt
+structure_after*.txt
+
+# === Локальная документация (нужна на диске, не в git) ===
+docs/документация.zip
+
+# === Результаты генерации (если это рабочие файлы, а не эталоны) ===
+# Раскомментируйте, если не хотите версионировать output
+# projects/*/output/*.docx
+# projects/*/output/*.xlsx
+# projects/*/output/*.yaml
+
+# === AI-сервер: диагностика ===
+core/ai_server/output/

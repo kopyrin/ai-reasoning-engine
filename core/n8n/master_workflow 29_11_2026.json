@@ -1,0 +1,746 @@
+{
+  "name": "маркетинговый_цикл",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        640
+      ],
+      "id": "6b37c0e2-0c3b-40d0-8164-fd72680c674f",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.service }}",
+                    "rightValue": "file_read",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "e34904b6-4c91-4740-9351-bee526e3b1a3"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "067cffe1-3e17-4191-a147-bd3e0d2f5f94",
+                    "leftValue": "={{ $json.service }}",
+                    "rightValue": "web_search",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "b3321d7e-7d09-409a-a192-5ff8471ee980",
+                    "leftValue": "={{ $json.service }}",
+                    "rightValue": "crawl4ai",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f35f5868-7229-49e9-90af-b349383626de",
+                    "leftValue": "={{ $json.service }}",
+                    "rightValue": "ai",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a5717434-31bf-4a9f-a9e8-52466d9b9f3c",
+                    "leftValue": "={{ $json.service }}",
+                    "rightValue": "clear_content",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "eb7093a8-80b8-430e-b586-ac02db42b125",
+                    "leftValue": "={{ $json.service }}",
+                    "rightValue": "run_template",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "3d53faa3-783a-47a0-a4ba-168e61c99bc3",
+                    "leftValue": "={{ $json.service }}",
+                    "rightValue": "file_write",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f5ab53c4-5f74-4cf2-9b58-72270e779a3b",
+                    "leftValue": "={{ $json.service }}",
+                    "rightValue": "index_data",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "d57e7473-90b2-4af4-9f95-a7867c543208",
+                    "leftValue": "={{ $json.service }}",
+                    "rightValue": "summary",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        592,
+        528
+      ],
+      "id": "4ead5e35-742a-41d1-aae7-fddeb97befbc",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $getWorkflowStaticData('global');\n\nstate.content = [{}];\n\nreturn [{\n  json: {}\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        784
+      ],
+      "id": "0b46eaac-4665-44b0-8a01-18c68ed0bb5d",
+      "name": "очистка state"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst path = require('path');\n\nconst state = $getWorkflowStaticData('global');\n\nif (!Array.isArray(state.queue)) {\n    state.queue = [];\n}\n\n// ======================================================\n// Получить имя шаблона\n// ======================================================\n\nconst templateName = ($json.command || '').trim();\n\nif (!templateName) {\n    throw new Error('Не указано имя шаблона');\n}\n\n// ======================================================\n// Получить путь к шаблону\n// ======================================================\n\nconst cfg = state.config;\n\nif (!cfg) {\n    throw new Error(\"Конфигурация проекта не загружена\");\n}\nconst templateFile =\n    templateName.replace(/:/g, path.sep) + \".template\";\n\nconst root = path.join($env.PROJECTS_ROOT, $env.ACTIVE_PROJECT);\nconst fullPath = path.join(\n    root,\n    cfg.paths.templates,\n    templateName.replace(/:/g, path.sep) + \".template\"\n);\n\nif (!fs.existsSync(fullPath)) {\n   throw new Error(`Шаблон не найден:\\n${fullPath}`);\n}\n//return [{\n//  json:{\n//    templateName,\n//    templateFile,\n//    fullPath\n//  }\n//}];\n// ======================================================\n// Чтение шаблона\n// ======================================================\n\nconst text = fs.readFileSync(fullPath, 'utf8');\n\n// -----------------------------------\n// Получить параметры\n// -----------------------------------\n\nconst params = ($json.content || \"\")\n    .split(/\\r?\\n/)\n    .map(x => x.trim())\n    .filter(Boolean);\n\n// -----------------------------------\n// Подстановка параметров\n// -----------------------------------\n\nlet templateText = text;\n\ntemplateText = templateText.replace(\n    /\\{(\\d+)\\}/g,\n    (match, number) => {\n\n        const index = Number(number) - 1;\n\n        if (index >= 0 && index < params.length) {\n            return params[index];\n        }\n\n        // параметр не передан\n        return \"\";\n\n    }\n);\n\n// ======================================================\n// Разбор команд\n// ======================================================\n\nconst lines = templateText.split(/\\r?\\n/);\n\nconst commands = [];\n\nlet currentService = null;\nlet currentCommand = '';\nlet currentContent = [];\n\nfor (const line of lines) {\n\n    const trimmed = line.trim();\n\n    // пустая строка\n    if (!trimmed) continue;\n\n    // комментарий\n    if (trimmed.startsWith('#')) continue;\n\n    // начало команды\n    if (trimmed.startsWith('service:')) {\n    \n        const line = trimmed.substring('service:'.length);\n    \n        const parts = line\n            .split(';')\n            .map(x => x.trim());\n    \n        currentService = parts.shift() || '';\n        currentCommand = parts.join(';');\n    \n        currentContent = [];\n    \n        continue;\n    }\n\n    // конец команды\n    if (trimmed === 'end') {\n\n        if (currentService) {\n\n            commands.push({\n                service: currentService,\n                command: currentCommand,\n                content: currentContent.join('\\n').trim()\n            });\n\n        }\n\n        currentService = null;\n        currentCommand = '';\n        currentContent = [];\n\n        continue;\n    }\n\n    currentContent.push(line);\n}\n\n// ======================================================\n// Добавление команд в очередь\n// ======================================================\n\nstate.queue.unshift(...commands);\n\n// ======================================================\n\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        992
+      ],
+      "id": "0f9fe01b-705e-4aa5-be50-ee66ea3205dd",
+      "name": "Добавить команды в очередь выполнения"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst path = require('path');\n\nconst lines = $input.first().json.content\n    .split(/\\r?\\n/)\n    .map(s => s.trim())\n    .filter(Boolean);\n\nconst root = path.join($env.PROJECTS_ROOT, $env.ACTIVE_PROJECT);\n\nconst folder = path.isAbsolute(lines[0])\n    ? lines[0]\n    : path.join(root, lines[0]);\n\nconst indexFile = path.isAbsolute(lines[1])\n    ? lines[1]\n    : path.join(root, lines[1]);\n\nif (!folder) {\n    throw new Error(\"Не указан каталог для индексирования.\");\n}\n\nif (!indexFile) {\n    throw new Error(\"Не указан путь к файлу индекса.\");\n}\n\nif (fs.existsSync(indexFile) && fs.statSync(indexFile).isDirectory()) {\n    throw new Error(\"Вместо файла указан каталог: \" + indexFile);\n}\n\nconst index = {};\n\nfunction rebuildSections(text, fileName) {\n\n    const sectionName = `${fileName}__sections__`;\n\n    // удалить старый служебный раздел (__sections__ или <имя_файла>__sections__)\n    text = text.replace(\n        /===\\s*([^\\s=]+__sections__|__sections__)\\s*===[\\s\\S]*?===\\s*([^\\s=]+__sections___конец|__sections___конец)\\s*===\\s*/gm,\n        \"\"\n    ).trimEnd();\n\n    const regex = /^===\\s*(.+?)\\s*===$/gm;\n\n    const sections = [];\n    let match;\n\n    while ((match = regex.exec(text)) !== null) {\n\n        const name = match[1].trim();\n\n        if (name.endsWith(\"_конец\")) continue;\n        if (name.endsWith(\"__sections__\")) continue;\n\n        sections.push(name);\n    }\n\n  const serviceSection =\n      `\\n\\n=== ${sectionName} ===\\n` +\n      sections.map(s => `{${s}}`).join(\"\\n\") +\n      `\\n=== ${sectionName}_конец ===\\n`;\n\n    return {\n        text: text + serviceSection,\n        sections\n    };\n}\n\nfunction scan(dir) {\n\n    const entries = fs.readdirSync(dir, { withFileTypes: true });\n\n    for (const entry of entries) {\n\n        const fullPath = path.join(dir, entry.name);\n\n        if (entry.isDirectory()) {\n            scan(fullPath);\n            continue;\n        }\n\n        const fileName = path.parse(entry.name).name;\n\n        let text = fs.readFileSync(fullPath, \"utf8\");\n\n        // удалить BOM\n        if (text.length && text.charCodeAt(0) === 0xFEFF) {\n            text = text.slice(1);\n        }\n\n        const result = rebuildSections(text, fileName);\n\n        // обновить файл\n        fs.writeFileSync(fullPath, result.text, \"utf8\");\n\n        // заполнить глобальный индекс\n        for (const section of result.sections) {\n            // Путь строим относительно PROJECT_ROOT,\n            // а не относительно folder.\n            let relativePath = path.relative(\n                root,\n                fullPath\n            );\n        \n            // Убираем расширение файла\n            relativePath = relativePath.replace(/\\.[^.]+$/, '');\n        \n            // Windows -> единый формат с \":\"\n            relativePath = relativePath.split(path.sep).join(':');\n        \n            // Например:\n            // КАТАЛОГ_СТРАТЕГИЯ:глава_000:управленческая_проблема\n            index[section] = `${relativePath}:${section}`;\n            if (section === \"управленческая_проблема\") {\n                console.log(\n                    \"ПУТЬ В ИНДЕКСЕ:\",\n                    index[section]\n                );\n            }\n        }\n\n    }\n}\n\nscan(folder);\n// диагностика: проверяем, попал ли новый раздел в индекс\n\nconsole.log(\n    \"Индекс содержит формулировка_гипотезы:\",\n    Object.prototype.hasOwnProperty.call(index, \"формулировка_гипотезы\")\n);\n\nconsole.log(\n    \"Значение:\",\n    index[\"формулировка_гипотезы\"] || \"НЕТ\"\n);\n\n// сортировка индекса\nconst sorted = {};\n\nfor (const key of Object.keys(index).sort((a, b) => a.localeCompare(b, \"ru\"))) {\n    sorted[key] = index[key];\n}\n\nconst dir = path.dirname(indexFile);\n\nfs.mkdirSync(dir, { recursive: true });\n\nfs.writeFileSync(\n    indexFile,\n    JSON.stringify([sorted], null, 2),\n    \"utf8\"\n);\nconst state = $getWorkflowStaticData(\"global\");\n\n// Обновляем каталог в памяти,\n// чтобы следующий ПРЕПРОЦЕССОР сразу видел новые разделы.\nfor (const [section, value] of Object.entries(sorted)) {\n    state.catalog[section] = value;\n}\n// диагностика\nconst exists = fs.existsSync(indexFile);\nconst size = exists ? fs.statSync(indexFile).size : 0;\n\nreturn [{\n    json: {\n        content: `Индекс создан. Найдено разделов: ${Object.keys(sorted).length}`,\n        indexFile,\n        directory: dir,\n        fileExists: exists,\n        fileSize: size\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        1392
+      ],
+      "id": "1d2cdf19-116b-497f-9e03-a844f9cebc92",
+      "name": "создание index для данных"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require(\"fs\");\nconst path = require(\"path\");\n\nconst state = $getWorkflowStaticData(\"global\");\n\n//======================================================\n// Замер времени\n//======================================================\n\nstate.start_time = Date.now();\n\n//======================================================\n// Проверка окружения\n//======================================================\n\nconst root = path.join($env.PROJECTS_ROOT, $env.ACTIVE_PROJECT);\n\nif (!root) {\n    throw new Error(\"PROJECT_ROOT не настроен\");\n}\n\nif (!fs.existsSync(root)) {\n    throw new Error(`Каталог проекта не найден: ${root}`);\n}\n\n\n//======================================================\n// Чтение конфигурации проекта\n//\n// PROJECT_ROOT задается в настройках n8n.\n// В корне проекта должен находиться файл project.json.\n//\n// Пример:\n//\n// {\n//   \"paths\": {\n//     \"templates\": \"templates\",\n//     \"input\": \"input\",\n//     \"data\": \"data\"\n//   }\n// }\n//======================================================\nconst configFile = path.join(root, \"project.json\");\n\nif (!fs.existsSync(configFile)) {\n    throw new Error(`Файл не найден: ${configFile}`);\n}\n\nstate.config = JSON.parse(\n    fs.readFileSync(configFile, \"utf8\")\n);\n\nconst cfg = state.config;\n\n//======================================================\n// Проверка инфраструктуры\n//======================================================\n\nconst templatesPath = path.join(root, cfg.paths.templates);\n\nif (!fs.existsSync(templatesPath)) {\n    fs.mkdirSync(templatesPath, { recursive: true });\n}\n\n//======================================================\n// Построение каталога разделов.\n//\n// Просматриваются все файлы проекта,\n// кроме каталогов input и templates.\n//======================================================\n\nstate.catalog = {};\n\nfunction scan(folder) {\n\n    for (const item of fs.readdirSync(folder, { withFileTypes: true })) {\n\n        const full = path.join(folder, item.name);\n\n        if (item.isDirectory()) {\n\n            if (\n                item.name === cfg.paths.input ||\n                item.name === cfg.paths.templates\n            ) {\n                continue;\n            }\n\n            scan(full);\n            continue;\n        }\n\n        if (!item.isFile()) continue;\n\n        const text = fs.readFileSync(full, \"utf8\");\n\n        const re = /^===\\s*(.+?)\\s*===$/gm;\n\n        let m;\n\n        while ((m = re.exec(text)) !== null) {\n\n            const section = m[1].trim();\n\n            if (section.endsWith(\"_конец\")) continue;\n\n            let relative = path.relative(root, full);\n\n            relative = relative.replace(/\\.[^.]+$/, \"\");\n            relative = relative.split(path.sep).join(\":\");\n\n            state.catalog[section] = `${relative}:${section}`;\n        }\n    }\n}\n\nscan(root);\n\n//======================================================\n// Очистка памяти\n//======================================================\n\nstate.content = [];\nstate.queue = [];\n\n//======================================================\n// Чтение файлов заданий\n//======================================================\n\nconst inputFolder = path.join(root, cfg.paths.input);\n\nif (!fs.existsSync(inputFolder)) {\n\n    throw new Error(\n        \"Каталог input отсутствует.\\n\\n\" +\n        \"Командные файлы для выполнения не найдены.\\n\\n\" +\n        \"Создайте каталог:\\n\" +\n        inputFolder +\n        \"\\n\\nи поместите в него один или несколько файлов сценариев (*.txt).\"\n    );\n\n}\n\nconst files = fs.readdirSync(inputFolder)\n    .filter(x => x.toLowerCase().endsWith(\".txt\"))\n    .sort((a, b) => a.localeCompare(b, \"ru\"));\n\nif (!files.length) {\n\n    throw new Error(\n        \"Каталог input пуст.\\n\\n\" +\n        \"Командные файлы для выполнения отсутствуют.\\n\\n\" +\n        \"Поместите в каталог input один или несколько файлов сценариев (*.txt).\"\n    );\n\n}\n\nconst script = files\n    .map(file =>\n        fs.readFileSync(path.join(inputFolder, file), \"utf8\").trim()\n    )\n    .join(\"\\n\\n\");\n\n//======================================================\n// Разбор сценария\n//======================================================\n\nconst lines = script.split(/\\r?\\n/);\n\nconst result = [];\n\nlet currentService = null;\nlet currentCommand = \"\";\nlet currentContent = [];\n\nfor (const line of lines) {\n\n    const trimmed = line.trim();\n\n    if (!trimmed) continue;\n\n    if (trimmed.startsWith(\"service:\")) {\n\n        const line = trimmed.substring(\"service:\".length);\n\n        const parts = line\n            .split(\";\")\n            .map(x => x.trim());\n\n        currentService = parts.shift() || \"\";\n        currentCommand = parts.join(\";\");\n\n        currentContent = [];\n\n        continue;\n    }\n\n    if (trimmed === \"end\") {\n\n        if (currentService) {\n\n            result.push({\n                json: {\n                    service: currentService,\n                    command: currentCommand,\n                    content: currentContent.join(\"\\n\").trim()\n                }\n            });\n\n        }\n\n        currentService = null;\n        currentCommand = \"\";\n        currentContent = [];\n\n        continue;\n    }\n\n    currentContent.push(line);\n}\n\n//======================================================\n// Формирование очереди\n//======================================================\n\nstate.queue = result.map(x => x.json);\n\n//======================================================\n\nreturn result;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        640
+      ],
+      "id": "51471415-90ad-4191-a032-9c9c4c7f4c45",
+      "name": "Инициализация движка"
+    },
+    {
+      "parameters": {
+        "jsCode": "console.log(\"=== ПРЕПРОЦЕССОР ЗАПУЩЕН ===\");\nconsole.log(\"INPUT:\", JSON.stringify($input.all(), null, 2));\n\nconst fs = require(\"fs\");\nconst path = require(\"path\");\n\nconst state = $getWorkflowStaticData(\"global\");\n\n//======================================================\n// Получить следующую команду\n//======================================================\n\nif (!Array.isArray(state.queue) || state.queue.length === 0) {\n    return [];\n}\nconsole.log(\"============================================================\");\nconsole.log(\"QUEUE ПЕРЕД SHIFT\");\nconsole.log(\"Размер очереди:\", state.queue.length);\n\nconsole.log(\n    \"Первые элементы очереди:\",\n    JSON.stringify(\n        state.queue.slice(0, 10),\n        null,\n        2\n    )\n);\n\nconst command = state.queue.shift();\n\nconsole.log(\"\");\nconsole.log(\"============================================================\");\nconsole.log(\"ПРЕПРОЦЕССОР: ПОЛУЧЕНА КОМАНДА\");\nconsole.log(\"Тип:\", typeof command);\nconsole.log(\"Команда:\");\nconsole.log(JSON.stringify(command, null, 2));\nconsole.log(\"============================================================\");\n\n//======================================================\n// Проверка памяти\n//======================================================\n\nif (!state.catalog) {\n    throw new Error(\"Каталог данных не загружен\");\n}\n\nif (!Array.isArray(state.content)) {\n    state.content = [];\n}\n\nif (!state.content[0]) {\n    state.content[0] = {};\n}\n\nconst memory = state.content[0];\nconst catalog = state.catalog;\n\n//======================================================\n// Получаем параметры из входящих данных\n//======================================================\n\nconst inputData = $input.all()[0]?.json || {};\nconst params = inputData.params || inputData;\n\n//======================================================\n// Чтение раздела файла\n//======================================================\n\nfunction readSection(sectionPath) {\n\n    const parts = sectionPath.split(\":\");\n    const section = parts.pop();\n\n    const root = path.join($env.PROJECTS_ROOT, $env.ACTIVE_PROJECT);\n    const file = path.join(root, ...parts) + \".yaml\";\n\n    console.log(\"=== ЧТЕНИЕ РАЗДЕЛА ===\");\n    console.log(\"sectionPath:\", sectionPath);\n    console.log(\"file:\", file);\n    console.log(\"section:\", section);\n\n    if (!fs.existsSync(file)) {\n\n        console.log(\"ФАЙЛ НЕ НАЙДЕН:\", file);\n\n        return undefined;\n    }\n\n    const text = fs.readFileSync(file, \"utf8\");\n\n    const begin = `=== ${section} ===`;\n    const end = `=== ${section}_конец ===`;\n\n    const start = text.indexOf(begin);\n\n    if (start < 0) {\n\n        console.log(\n            \"НАЧАЛО РАЗДЕЛА НЕ НАЙДЕНО:\",\n            begin\n        );\n\n        return undefined;\n    }\n\n    const finish = text.indexOf(end, start);\n\n    if (finish < 0) {\n\n        console.log(\n            \"КОНЕЦ РАЗДЕЛА НЕ НАЙДЕН:\",\n            end\n        );\n\n        return undefined;\n    }\n\n    const value = text\n        .substring(\n            start + begin.length,\n            finish\n        )\n        .trim();\n\n    console.log(\n        \"РАЗДЕЛ НАЙДЕН:\",\n        section,\n        \"|\",\n        value.length,\n        \"символов\"\n    );\n\n    console.log(\n        \"ЗНАЧЕНИЕ:\",\n        value\n    );\n\n    return value;\n}\n\n//======================================================\n// ЛЕНИВАЯ ПОДСТАНОВКА (вызывается сервисами)\n//======================================================\n\nfunction resolveVariables(text, contextParams) {\n    if (typeof text !== 'string') {\n        return text;\n    }\n\n    // Используем переданные параметры или глобальные\n    const localParams = contextParams || params;\n  \n    console.log(\"=== РАСКРЫТИЕ ПЕРЕМЕННЫХ ===\");\n  \n    return text.replace(/\\{([^}]+)\\}/g, (match, name) => {\n        name = name.trim();\n        console.log(\n            \"Переменная:\",\n            name,\n            \"| memory:\",\n            Object.hasOwn(memory, name),\n            \"| state:\",\n            Object.hasOwn(state, name),\n            \"| catalog:\",\n            catalog[name] || \"нет\"\n        );\n        // 1. Если ЦИФРА {1}, {2} - берем из параметров\n        if (/^\\d+$/.test(name)) {\n            // Сначала из переданных параметров\n            if (localParams && Object.hasOwn(localParams, name)) {\n                return localParams[name];\n            }\n            // Если параметры как массив\n            if (Array.isArray(localParams) && localParams[parseInt(name) - 1] !== undefined) {\n                return localParams[parseInt(name) - 1];\n            }\n            // Если не нашли в переданных - смотрим в глобальных параметрах\n            if (params && Object.hasOwn(params, name)) {\n                return params[name];\n            }\n            if (Array.isArray(params) && params[parseInt(name) - 1] !== undefined) {\n                return params[parseInt(name) - 1];\n            }\n            return match; // не нашли → оставляем как есть\n        }\n\n        // 2. Если НЕ ЦИФРА - смотрим в памяти (кэше)\n        if (Object.hasOwn(memory, name)) {\n            const value = memory[name];\n        \n            if (typeof value === \"string\") {\n                return value;\n            }\n        \n            if (Array.isArray(value)) {\n                return value\n                    .map(item => {\n                        if (typeof item === \"string\") {\n                            return item;\n                        }\n        \n                        if (item !== null && typeof item === \"object\") {\n                            return Object.values(item)\n                                .filter(v => v !== null && v !== undefined)\n                                .map(v => typeof v === \"string\" ? v : JSON.stringify(v))\n                                .join(\"\\n\");\n                        }\n        \n                        return String(item);\n                    })\n                    .join(\"\\n\");\n            }\n        \n            if (value !== null && typeof value === \"object\") {\n                return JSON.stringify(value, null, 2);\n            }\n        \n            return String(value);\n        }\n\n        // 3. Смотрим в глобальных данных\n        if (Object.hasOwn(state, name)) {\n            const value = state[name];\n        \n            if (typeof value === \"string\") {\n                return value;\n            }\n        \n            if (Array.isArray(value)) {\n                return value\n                    .map(item => {\n                        if (typeof item === \"string\") {\n                            return item;\n                        }\n        \n                        if (item !== null && typeof item === \"object\") {\n                            return Object.values(item)\n                                .filter(v => v !== null && v !== undefined)\n                                .map(v => typeof v === \"string\" ? v : JSON.stringify(v))\n                                .join(\"\\n\");\n                        }\n        \n                        return String(item);\n                    })\n                    .join(\"\\n\");\n            }\n        \n            if (value !== null && typeof value === \"object\") {\n                return JSON.stringify(value, null, 2);\n            }\n        \n            return String(value);\n        }\n\n        // 4. Смотрим в каталоге (файлы)\n        const sectionPath = catalog[name];\n        \n        if (sectionPath) {\n        \n            const value = readSection(sectionPath);\n        \n            if (value !== undefined) {\n        \n                const resolvedValue = resolveVariables(value, localParams);\n        \n                memory[name] = resolvedValue;\n        \n                return resolvedValue;\n            }\n        }\n\n        // 5. Ничего не нашли → оставляем как есть\n        return match;\n    });\n}\n\n//======================================================\n// Очистка от маркеров и JSON\n//======================================================\n\nfunction cleanContent(content) {\n    if (content === undefined || content === null) {\n        return '';\n    }\n    \n    if (typeof content !== 'string') {\n        return content;\n    }\n\n    let cleaned = content.trim();\n\n    cleaned = cleaned.replace(/===\\s*[^=]+\\s*===\\s*/g, '');\n    cleaned = cleaned.replace(/===\\s*[^=]+_конец\\s*===\\s*/g, '');\n    cleaned = cleaned.trim();\n\n    try {\n        const parsed = JSON.parse(cleaned);\n        \n        function extractText(obj) {\n            if (typeof obj === 'string') {\n                return obj;\n            }\n            if (typeof obj === 'object' && obj !== null) {\n                const priorityFields = ['AI', 'text', 'content', 'description', 'value', 'message'];\n                for (const field of priorityFields) {\n                    if (obj[field] && typeof obj[field] === 'string') {\n                        let text = obj[field];\n                        text = text.replace(/^[^{]+\\s*=\\s*/, '').trim();\n                        return text;\n                    }\n                }\n                \n                const keys = Object.keys(obj);\n                if (keys.length === 1) {\n                    const value = obj[keys[0]];\n                    if (typeof value === 'string') {\n                        return value.replace(/^[^{]+\\s*=\\s*/, '').trim();\n                    }\n                    if (typeof value === 'object' && value !== null) {\n                        return extractText(value);\n                    }\n                }\n                \n                for (const key of keys) {\n                    if (typeof obj[key] === 'string' && obj[key].length > 10) {\n                        let text = obj[key];\n                        text = text.replace(/^[^{]+\\s*=\\s*/, '').trim();\n                        return text;\n                    }\n                }\n            }\n            if (Array.isArray(obj) && obj.length > 0) {\n                return extractText(obj[0]);\n            }\n            return JSON.stringify(obj, null, 2);\n        }\n        \n        const text = extractText(parsed);\n        if (typeof text === 'string') {\n            return text;\n        }\n        return cleaned;\n    } catch (e) {\n        return cleaned;\n    }\n}\n\n//======================================================\n// Экспорт функции для сервисов\n//======================================================\n\n// Добавляем функцию в state, чтобы сервисы могли её вызывать\nstate.resolveVariables = resolveVariables;\nstate.cleanContent = cleanContent;\n\n//======================================================\n// РАСКРЫТИЕ ВСЕХ ПЕРЕМЕННЫХ В КОМАНДЕ\n//======================================================\n\nfunction expandValue(value, key = \"\") {\n\n    // Строка\n    if (typeof value === \"string\") {\n\n        // ВАЖНО:\n        // command — структурная часть команды.\n        // Переменные внутри command не раскрываем.\n        if (key === \"command\") {\n            return value;\n        }\n\n        return resolveVariables(value);\n    }\n\n    // Массив\n    if (Array.isArray(value)) {\n        return value.map(item => expandValue(item));\n    }\n\n    // Объект\n    if (value !== null && typeof value === \"object\") {\n\n        const result = {};\n\n        for (const [key, val] of Object.entries(value)) {\n            result[key] = expandValue(val, key);\n        }\n\n        return result;\n    }\n\n    return value;\n}\n\n\n//======================================================\n// Копия команды + раскрытие контекста\n//======================================================\n\nconst processedCommand = expandValue(command);\nconsole.log(\"\");\nconsole.log(\"============================================================\");\nconsole.log(\"ПРЕПРОЦЕССОР: КОМАНДА ПОСЛЕ РАСКРЫТИЯ\");\nconsole.log(JSON.stringify(processedCommand, null, 2));\nconsole.log(\"============================================================\");\n\n//======================================================\n// Диагностика\n//======================================================\n\nconsole.log(\"=== ПРЕПРОЦЕССОР ===\");\n\nconsole.log(\n    \"Команда:\",\n    command.name || command.command || \"без имени\"\n);\n\nconst processedText = JSON.stringify(processedCommand, null, 2);\n\n// Ищем нераскрытые переменные\nconst unresolved = processedText.match(/\\{[^{}]+\\}/g) || [];\n\nconsole.log(\n    \"Размер команды после раскрытия:\",\n    processedText.length,\n    \"символов\"\n);\n\nconsole.log(\n    \"Нераскрытых переменных:\",\n    unresolved.length\n);\n\nif (unresolved.length > 0) {\n    console.log(\n        \"Нераскрытые:\",\n        [...new Set(unresolved)]\n    );\n}\n\nconsole.log(\n    \"Первые 3000 символов:\",\n    processedText.substring(0, 3000)\n);\n\nconsole.log(\n    \"Последние 3000 символов:\",\n    processedText.substring(Math.max(0, processedText.length - 3000))\n);\n\n\n//======================================================\n// Возврат команды\n//======================================================\n\nreturn [{\n    json: processedCommand\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        640
+      ],
+      "id": "7c498d1e-a031-4755-9e11-ad2e8eace81e",
+      "name": "препроцессор"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require(\"fs\");\nconst path = require(\"path\");\n\n//======================================================\n// Чтение данных из файла\n//======================================================\n\n// Получаем параметры из команды\nconst command = $json.command || \"\";\nconst parts = command.split(\";\");\n\n// Параметры: project;catalog;file;section\nconst projectName = $env.ACTIVE_PROJECT;\nconst catalogName = \"output\";\nconst fileName = parts[2] || \"глава_001\";\nconst sectionName = parts[3] || \"\";\n\nconst projectsRoot = $env.PROJECTS_ROOT;\nif (!projectsRoot) {\n    throw new Error(\"PROJECTS_ROOT не настроен\");\n}\n\n//======================================================\n// Формируем путь к файлу\n//======================================================\n\nconst filePath = path.join(\n    projectsRoot,\n    projectName,\n    catalogName,\n    `${fileName}.yaml`\n);\n\n// Создаем каталог, если его нет\nconst dirPath = path.dirname(filePath);\nfs.mkdirSync(dirPath, { recursive: true });\n\n//======================================================\n// Если файла нет - создаем пустой\n//======================================================\n\nif (!fs.existsSync(filePath)) {\n    // Создаем пустой файл с базовой структурой\n    const emptyContent = `=== ${sectionName || \"новый_раздел\"} ===\\n\\n(пусто)\\n\\n=== ${sectionName || \"новый_раздел\"}_конец ===`;\n    fs.writeFileSync(filePath, emptyContent, \"utf8\");\n    \n    return [{\n        json: {\n            success: true,\n            file: filePath,\n            created: true,\n            section: sectionName || \"новый_раздел\",\n            content: \"(пусто)\",\n            message: `Файл создан: ${filePath}`\n        }\n    }];\n}\n\n//======================================================\n// Читаем файл\n//======================================================\n\nconst text = fs.readFileSync(filePath, \"utf8\");\n\n//======================================================\n// Извлекаем раздел (если указан)\n//======================================================\n\nlet result = {};\n\nif (sectionName) {\n    // Ищем конкретный раздел\n    const begin = `=== ${sectionName} ===`;\n    const end = `=== ${sectionName}_конец ===`;\n    \n    const start = text.indexOf(begin);\n    if (start < 0) {\n        // Если раздела нет - создаем его\n        const newSection = `\\n\\n=== ${sectionName} ===\\n\\n(пусто)\\n\\n=== ${sectionName}_конец ===`;\n        fs.writeFileSync(filePath, text + newSection, \"utf8\");\n        \n        return [{\n            json: {\n                success: true,\n                file: filePath,\n                created: true,\n                section: sectionName,\n                content: \"(пусто)\",\n                message: `Раздел \"${sectionName}\" создан в файле`\n            }\n        }];\n    }\n    \n    const finish = text.indexOf(end, start);\n    if (finish < 0) {\n        throw new Error(`Раздел \"${sectionName}\" не имеет закрывающего маркера`);\n    }\n    \n    const content = text\n        .substring(start + begin.length, finish)\n        .trim();\n    \n    result = {\n        section: sectionName,\n        content: content,\n        file: filePath\n    };\n} else {\n    // Возвращаем весь файл\n    result = {\n        file: filePath,\n        content: text\n    };\n}\n\n//======================================================\n// Возвращаем результат\n//======================================================\n\nreturn [{\n    json: {\n        success: true,\n        file: filePath,\n        section: sectionName || \"все\",\n        ...result\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        0
+      ],
+      "id": "0bc7d9e6-db36-4a3f-9559-f2388ebedbf9",
+      "name": "file_read",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n// РАЗВОРАЧИВАЕМ URL ИЗ ГЛОБАЛА В ОТДЕЛЬНЫЕ ЗАДАНИЯ\n// ============================================================\n\nconst state = $getWorkflowStaticData('global');\nconst globalData = state.content?.[0] || {};\n\nconst webSearch = globalData.web_search;\n\nif (!Array.isArray(webSearch)) {\n    console.log('❌ web_search не найден или не массив');\n    return [{\n        json: {\n            error: 'web_search не найден или не является массивом'\n        }\n    }];\n}\n\nconst jobs = webSearch\n    .filter(item => item && typeof item.url === 'string' && item.url.trim())\n    .map(item => ({\n        json: {\n            url: item.url.trim(),\n            searchEngine: item.searchEngine || 'unknown'\n        }\n    }));\n\nif (!jobs.length) {\n    console.log('❌ В web_search нет URL');\n    return [{\n        json: {\n            error: 'В web_search нет URL'\n        }\n    }];\n}\n\nconsole.log(`✅ Создано заданий для Readability: ${jobs.length}`);\n\nreturn jobs;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        384
+      ],
+      "id": "a8f3fa0d-ff45-403e-bb4a-ac71636fa9df",
+      "name": "создание заданий для краулера"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require(\"fs\");\nconst path = require(\"path\");\n\n//======================================================\n// УВЕДОМЛЕНИЕ: НАЧАЛО РАБОТЫ\n//======================================================\n\nconsole.log(\"📁 FILE_WRITE: Начало работы\");\nconsole.log(\"======================================================\");\nconsole.log(\"📥 FILE_WRITE: ВХОДНЫЕ ДАННЫЕ\");\nconsole.log(\"======================================================\");\nconsole.log(\"service:\", $json.service);\nconsole.log(\"command:\", JSON.stringify($json.command));\nconsole.log(\"content:\", JSON.stringify($json.content));\nconsole.log(\"$json целиком:\");\nconsole.log(JSON.stringify($json, null, 2));\nconsole.log(\"======================================================\");\n\n//======================================================\n// Разбор команды\n//======================================================\n\nconst parts = ($json.command || \"\").split(\";\");\nconst projectName = $env.ACTIVE_PROJECT;\nconst catalogName = \"output\";\nconst fileName = parts[2] || \"глава_001\";\nconst sectionName = parts[3] || \"\";\n\nconsole.log(\"📋 FILE_WRITE: РАЗОБРАННАЯ КОМАНДА\");\nconsole.log(\"parts:\", JSON.stringify(parts));\nconsole.log(\"projectName:\", projectName);\nconsole.log(\"catalogName:\", catalogName);\nconsole.log(\"fileName:\", fileName);\nconsole.log(\"sectionName:\", sectionName);\n\nif (!sectionName) {\n    throw new Error(\"Не указано имя раздела (часть 4 команды)\");\n}\n\nconst projectsRoot = $env.PROJECTS_ROOT;\nif (!projectsRoot) {\n    throw new Error(\"PROJECTS_ROOT не настроен\");\n}\n\n//======================================================\n// Получение данных из global\n//======================================================\n\nconst state = $getWorkflowStaticData('global');\nconst globalData = state.content && state.content[0] ? state.content[0] : {};\n\nconsole.log(\"📦 Ключи в global:\", Object.keys(globalData).join(\", \"));\n\n//======================================================\n// УНИВЕРСАЛЬНО: определяем, что записывать\n//======================================================\n\nlet data = null;\nlet dataSource = \"не найден\";\n\n// Если есть content - пробуем использовать как ключ\nif ($json.content && typeof $json.content === 'string' && $json.content.trim()) {\n    const key = $json.content.trim();\n    \n    // Проверяем, есть ли такой ключ в global\n    if (globalData[key] !== undefined && globalData[key] !== null) {\n        data = globalData[key];\n        dataSource = `global.${key}`;\n        console.log(`✅ Данные из global.${key}`);\n    } else {\n        // Если нет такого ключа - используем как текст\n        data = $json.content;\n        dataSource = \"content (как текст)\";\n        console.log(`📝 Данные из content (как текст)`);\n    }\n}\n// Если content нет, но есть какой-то ключ в global\nelse {\n    // Ищем первый попавшийся ключ в global\n    const keys = Object.keys(globalData);\n    if (keys.length > 0) {\n        // Берем первый ключ (обычно это последний записанный)\n        const key = keys[keys.length - 1];\n        data = globalData[key];\n        dataSource = `global.${key}`;\n        console.log(`✅ Данные из global.${key} (авто)`);\n    }\n}\n\n// Если все еще нет данных - проверяем $json\nif (data === null || data === undefined) {\n    // Ищем в $json\n    if ($json.AI) {\n        data = $json.AI;\n        dataSource = \"$json.AI\";\n    } else if ($json.results) {\n        data = $json.results;\n        dataSource = \"$json.results\";\n    } else if ($json.content) {\n        data = $json.content;\n        dataSource = \"$json.content\";\n    }\n}\n\n// Если данных нет - ошибка\nif (data === null || data === undefined) {\n    console.log(\"❌ НЕТ ДАННЫХ ДЛЯ ЗАПИСИ!\");\n    console.log(\"📋 Доступные ключи global:\", Object.keys(globalData).join(\", \"));\n    console.log(\"📋 Доступные поля $json:\", Object.keys($json).join(\", \"));\n    \n    return [{\n        json: {\n            success: false,\n            error: \"Нет данных для записи\",\n            global_keys: Object.keys(globalData),\n            json_fields: Object.keys($json)\n        }\n    }];\n}\n\n//======================================================\n// Преобразование данных в текст\n//======================================================\n\nfunction extractText(obj) {\n    if (typeof obj === 'string') return obj;\n    if (typeof obj === 'object' && obj !== null) {\n        // Если есть AI - берем его\n        if (obj.AI && typeof obj.AI === 'string') return obj.AI;\n        if (obj.content && typeof obj.content === 'string') return obj.content;\n        if (obj.text && typeof obj.text === 'string') return obj.text;\n        if (obj.summary && typeof obj.summary === 'string') return obj.summary;\n        \n        // Если массив - форматируем\n      if (Array.isArray(obj)) {\n          if (obj.length > 0 && obj[0].url) {\n              let result = \"\";\n      \n              for (const item of obj) {\n                  result += `URL: ${item.url}\\n`;\n      \n                  if (item.text) {\n                      result += `Текст: ${item.text}\\n`;\n                  }\n      \n                  result += \"\\n\";\n              }\n      \n              return result;\n          }\n      \n          return JSON.stringify(obj, null, 2);\n      }\n        \n        return JSON.stringify(obj, null, 2);\n    }\n    return String(obj);\n}\n\nlet contentText = extractText(data);\nif (sectionName.startsWith(\"поисковый_запрос_\")) {\n\n    const lines = contentText\n        // убрать code fences\n        .replace(/```[\\s\\S]*?```/g, \"\")\n        // убрать Markdown\n        .replace(/\\*\\*(.*?)\\*\\*/g, \"$1\")\n        .replace(/\\*(.*?)\\*/g, \"$1\")\n        // убрать маркеры списков\n        .replace(/^\\s*[-*+]\\s+/gm, \"\")\n        // убрать нумерацию\n        .replace(/^\\s*\\d+[.)]\\s*/gm, \"\")\n        // убрать служебные подписи\n        .replace(\n            /^\\s*(Вариант\\s*\\d*|Запрос|Ответ)\\s*[:：-]?\\s*/gmi,\n            \"\"\n        )\n        .split(/\\r?\\n/)\n        .map(line => line.trim())\n        .filter(Boolean);\n\n    // Берём только первый содержательный поисковый запрос\n    contentText = (lines[0] || \"\")\n        .replace(/^[\"«'`]+|[\"»'`]+$/g, \"\")\n        .replace(/[.!?]+$/g, \"\")\n        .replace(/\\s{2,}/g, \" \")\n        .trim();\n}\nconsole.log(`📄 Текст (${contentText.length} символов)`);\nconsole.log(`📄 Первые 200 символов: ${contentText.substring(0, 200)}...`);\n\n//======================================================\n// Путь к файлу\n//======================================================\n\nconst filePath = path.join(\n    projectsRoot,\n    projectName,\n    catalogName,\n    `${fileName}.yaml`\n);\n\nconst dirPath = path.dirname(filePath);\nfs.mkdirSync(dirPath, { recursive: true });\n\nconsole.log(`📂 Файл: ${filePath}`);\nconsole.log(`📂 Раздел: ${sectionName}`);\n\n//======================================================\n// Формируем раздел и записываем\n//======================================================\n\nconst sectionText = `=== ${sectionName} ===\n\n${contentText}\n\n=== ${sectionName}_конец ===`;\n\nlet existingText = '';\nlet action = \"\";\n\nif (fs.existsSync(filePath)) {\n    existingText = fs.readFileSync(filePath, 'utf8');\n    console.log(\"📄 Файл существует\");\n} else {\n    console.log(\"🆕 Файл будет создан\");\n}\n\nconst escaped = sectionName.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');\nconst pattern = new RegExp(\n    `=== ${escaped} ===[\\\\s\\\\S]*?=== ${escaped}_конец ===`,\n    'g'\n);\n\nlet newText;\n\nconst sectionExists = pattern.test(existingText);\n\nconsole.log(\"🔎 FILE_WRITE: ПРОВЕРКА РАЗДЕЛА\");\nconsole.log(\"Искомый раздел:\", sectionName);\nconsole.log(\"Раздел найден:\", sectionExists);\nconsole.log(\"Искомая сигнатура начала:\", `=== ${sectionName} ===`);\nconsole.log(\"Искомая сигнатура конца:\", `=== ${sectionName}_конец ===`);\n\nif (sectionExists) {\n    newText = existingText.replace(pattern, sectionText);\n    action = \"заменен\";\n    console.log(\"🔄 Раздел заменен\");\n} else {\n    newText = existingText.trim()\n        ? existingText + '\\n\\n' + sectionText\n        : sectionText;\n\n    action = \"добавлен\";\n    console.log(\"➕ Раздел добавлен\");\n}\n\nfs.writeFileSync(filePath, newText, 'utf8');\nconsole.log(`💾 Файл записан (${newText.length} символов)`);\n\n//======================================================\n// ЗАВЕРШЕНИЕ\n//======================================================\n\nconsole.log(`✅ FILE_WRITE: Готово! Раздел \"${sectionName}\" ${action}`);\n\nreturn [{\n    json: {\n        success: true,\n        file: filePath,\n        section: sectionName,\n        action: action,\n        size: newText.length,\n        data_source: dataSource,\n        message: `✅ Раздел \"${sectionName}\" ${action} в файл ${fileName}.yaml`\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        1184
+      ],
+      "id": "b5ef9e5b-3f1d-47dc-9de6-8ae7eb15ab08",
+      "name": "file_write"
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $getWorkflowStaticData('global');\n\nconst webSearch = $json.web_search || [];\n\nif (!Array.isArray(state.content)) {\n    state.content = [{}];\n}\nif (!state.content[0]) {\n    state.content[0] = {};\n}\n\nstate.content[0].web_search = webSearch;\n\nconsole.log(`В global.web_search записано: ${webSearch.length} URL`);\n\nreturn [{\n    json: {\n        web_search: webSearch\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1392,
+        192
+      ],
+      "id": "51a30e06-140f-4360-b2ee-800ec7f4820c",
+      "name": "Добавляем web_searh в глобал"
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $getWorkflowStaticData('global');\nconst items = $input.all();\n\nconst texts = [];\n\nfor (const item of items) {\n    const data = item.json || {};\n\n    // Пропускаем элементы с ошибкой\n    if (data.error) {\n        console.log('Пропущен URL с ошибкой:', data.url || 'unknown');\n        continue;\n    }\n\n    const text = data.textContent || data.content || \"\";\n    if (typeof text === 'string' && text.trim()) {\n        texts.push(text.trim());\n    }\n}\n\nconst crawl4ai = texts.join('\\n\\n');\n\nif (!Array.isArray(state.content)) state.content = [{}];\nif (!state.content[0]) state.content[0] = {};\n\nstate.content[0].crawl4ai = crawl4ai;\n\nconsole.log(`Успешных страниц: ${texts.length} | Общий текст: ${crawl4ai.length} символов`);\n\nreturn [{ json: { crawl4ai } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1584,
+        384
+      ],
+      "id": "c1c3cb0c-5df4-439a-8d70-875cecef47d3",
+      "name": "Записываем crawl4ai в глобал"
+    },
+    {
+      "parameters": {
+        "jsCode": "const parts = ($json.command || \"\").split(\";\");\n\nconst section  = parts[0] || \"\";\nconst provider = parts[1] || \"\";\n\nconst providers = {\n\n    jina: {\n        url: \"https://r.jina.ai/http://\",\n        method: \"GET\"\n    },\n\n    crawl4ai: {\n        url: \"http://host.docker.internal:11235/md\",\n        method: \"POST\"\n    }\n\n};\n\nconst cfg = providers[provider];\n\nif (!cfg) {\n    throw new Error(`Неизвестный сервис summary: ${provider}`);\n}\n\nconst data = $json.global?.[0]?.[section];\n\nif (!Array.isArray(data)) {\n    throw new Error(`Раздел \"${section}\" не найден.`);\n}\n\nconst jobs = [];\n\nfor (const item of data) {\n\n    if (!item.url) continue;\n\n    if (cfg.method === \"GET\") {\n\n        jobs.push({\n            json: {\n                url: cfg.url + item.url\n            }\n        });\n\n    } else {\n\n        jobs.push({\n            json: {\n                url: cfg.url,\n                body: {\n                    url: item.url,\n                    f: \"fit\"\n                }\n            }\n        });\n\n    }\n\n}\n\nreturn jobs;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        1584
+      ],
+      "id": "528b6074-5a07-4b9d-9b50-6849c012762a",
+      "name": "Разбивка для summary"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\n    json: {\n        summary: items.map(item => ({\n            url: item.json.url || \"\",\n            summary:\n                item.json.data ||\n                item.json.text ||\n                item.json.markdown ||\n                item.json.content ||\n                \"\"\n        }))\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1632,
+        1584
+      ],
+      "id": "cda65ee0-2128-438d-acb5-40452fe4ceb0",
+      "name": "запись summary в глобал "
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=={{ $json.url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1440,
+        1584
+      ],
+      "id": "847ff37e-3c62-4bae-8a81-d89ffcba2022",
+      "name": "summary POST"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ------------------------------------------------------------\n// Формат команды в поле service:\n//   ai:ollama:qwen7:latest     -> provider=ollama, model=qwen7:latest\n//   ai:qwen7:latest            -> provider=null,  model=qwen7:latest\n//   ai                         -> provider=null,  model=null\n//\n// Раздел для global берём из field \"section\" если есть,\n// иначе global не дополняем.\n// ------------------------------------------------------------\n\nconst PROVIDERS = [\n    \"ollama\", \"kilo\", \"groq\", \"cloudflare\", \"alibaba\",\n    \"openrouter\", \"huggingface\", \"tokenrouter\", \"sambanova\"\n];\n\nconst service = ($json.service || \"\").trim();\nconst parts   = service.split(\":\");\n\nlet provider = null;\nlet model    = null;\n\nif (parts[0] === \"ai\") {\n    if (parts.length > 1 && PROVIDERS.includes(parts[1])) {\n        provider = parts[1];\n        // Склеиваем остаток обратно через \":\" (имя модели содержит двоеточие)\n        model = parts.slice(2).join(\":\") || null;\n    } else if (parts.length > 1) {\n        // \"ai:<модель>\" без провайдера\n        model = parts.slice(1).join(\":\") || null;\n    }\n}\n\nlet prompt = $json.content || \"\";\n\n// ============================================================\n// ДАННЫЕ ИЗ STATE В GLOBAL\n// ============================================================\nlet global = $json.global?.[0] || {};\nconst globalState = $getWorkflowStaticData('global');\n\nif (globalState.content?.[0]?.crawl4ai) {\n    global.crawl4ai = globalState.content[0].crawl4ai;\n    console.log(\"✅ Добавлен crawl4ai в global\");\n}\nif (globalState.content?.[0]?.web_search) {\n    global.web_search = globalState.content[0].web_search;\n}\n\n// section берём из отдельного поля, если оно есть\nconst section = ($json.section || \"\").trim();\n\nif (section) {\n    const picked = {};\n    const names = section\n        .split(\",\")\n        .map(s => s.trim().replace(/^\\{(.*)\\}$/, \"$1\"))\n        .filter(Boolean);\n\n    for (const name of names) {\n        if (name in global) {\n            picked[name] = global[name];\n        }\n    }\n    global = picked;\n} else {\n    global = {};\n}\n\nfor (const [name, value] of Object.entries(global)) {\n    prompt += `\\n\\n=== ${name} ===\\n`;\n    if (typeof value === \"string\") {\n        prompt += value;\n    } else {\n        prompt += JSON.stringify(value, null, 2);\n    }\n    prompt += `\\n=== ${name}_конец ===`;\n}\n\nreturn [{\n    json: {\n        ...$json,\n        url: \"http://host.docker.internal:8000/v1/chat/completions\",\n        headers: {\n            \"Content-Type\": \"application/json\"\n        },\n        provider,\n        model,\n        messages: [\n            {\n                role: \"user\",\n                content: prompt\n            }\n        ]\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        576
+      ],
+      "id": "b90a0082-2d0d-4221-a01a-4a1315254622",
+      "name": "Разбивка"
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = {\n    AI: $json.choices[0].message.content\n};\n\n$getWorkflowStaticData('global').content = [result];\n\nreturn [{\n    json: result\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1584,
+        576
+      ],
+      "id": "4154ccb3-588f-4728-9c75-965c9059da8d",
+      "name": "Записываем AI в глобал"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n// ПОИСК + ИЗВЛЕЧЕНИЕ URL НАЙДЕННЫХ СТРАНИЦ\n// ============================================================\n\nconst CRAWL4AI_TOKEN = $env.CRAWL4AI_API_TOKEN;\n\nconst query = ($json.command || $json.search_query || \"\")\n    .toString()\n    .trim();\n\nif (!query) {\n    return [{ json: { query: \"\", web_search: [], skipped: true } }];\n}\n\nconst searchEngines = [\n    { name: \"DuckDuckGo\", url: `https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}` },\n    { name: \"Brave\",      url: `https://search.brave.com/search?q=${encodeURIComponent(query)}` },\n    { name: \"Yahoo\",      url: `https://search.yahoo.com/search?p=${encodeURIComponent(query)}` },\n    { name: \"Bing\",       url: `https://www.bing.com/search?q=${encodeURIComponent(query)}` }\n];\n\n// ------------------------------------------------------------\n// Запрос к crawl4ai\n// ------------------------------------------------------------\nasync function crawl4aiRequest(targetUrl) {\n    try {\n        const response = await this.helpers.httpRequest({\n            method: \"POST\",\n            url: \"http://host.docker.internal:11235/crawl\",\n            headers: {\n                \"Authorization\": `Bearer ${CRAWL4AI_TOKEN}`,\n                \"Content-Type\": \"application/json\"\n            },\n            body: { urls: [targetUrl] },\n            json: true,\n            timeout: 90000\n        });\n\n        let html = \"\";\n        if (response?.results?.length > 0) {\n            html = response.results[0].html || \"\";\n        }\n\n        return { success: true, html };\n    } catch (e) {\n        return { success: false, error: e.message, html: \"\" };\n    }\n}\n\n// ------------------------------------------------------------\n// Очистка HTML поисковой выдачи → текст\n// ------------------------------------------------------------\nfunction extractTextFromHtml(html) {\n    if (!html) return \"\";\n\n    let text = html\n        .replace(/<script[\\s\\S]*?<\\/script>/gi, \" \")\n        .replace(/<style[\\s\\S]*?<\\/style>/gi, \" \")\n        .replace(/<noscript[\\s\\S]*?<\\/noscript>/gi, \" \")\n        .replace(/<svg[\\s\\S]*?<\\/svg>/gi, \" \")\n        .replace(/<iframe[\\s\\S]*?<\\/iframe>/gi, \" \")\n        .replace(/<\\/(p|div|li|article|section|h1|h2|h3|h4|tr)>/gi, \"\\n\")\n        .replace(/<br\\s*\\/?>/gi, \"\\n\")\n        .replace(/<[^>]+>/g, \" \")\n        .replace(/&nbsp;/gi, \" \")\n        .replace(/&amp;/gi, \"&\")\n        .replace(/&quot;/gi, '\"')\n        .replace(/&#39;/gi, \"'\")\n        .replace(/&lt;/gi, \"<\")\n        .replace(/&gt;/gi, \">\")\n        .replace(/[ \\t]+/g, \" \")\n        .replace(/\\n[ \\t]+/g, \"\\n\")\n        .replace(/\\n{3,}/g, \"\\n\\n\")\n        .trim();\n\n    return text;\n}\n\n// ------------------------------------------------------------\n// Извлечение URL из текста выдачи\n// ------------------------------------------------------------\nfunction extractUrls(text, searchEngine) {\n    if (!text) return [];\n\n    const urls = new Set();\n\n    // Полные URL\n    const fullUrlRegex = /https?:\\/\\/[^\\s\"'<>()\\[\\]]+/gi;\n    let match;\n    while ((match = fullUrlRegex.exec(text)) !== null) {\n        let url = match[0].replace(/[.,;:!?]+$/, \"\");\n        urls.add(url);\n    }\n\n    // URL без протокола\n    const shortUrlRegex = /\\b((?:[a-z0-9-]+\\.)+[a-z]{2,}(?:\\/[^\\s\"'<>()\\[\\]]*)?)/gi;\n    while ((match = shortUrlRegex.exec(text)) !== null) {\n        let url = match[1];\n\n        if (/(duckduckgo|brave|yahoo|bing|google|yandex)\\./i.test(url)) continue;\n        if (url.length < 8) continue;\n\n        url = url.replace(/[.,:;!?]+$/, \"\");\n        urls.add(\"https://\" + url);\n    }\n\n    return [...urls].map(url => ({ url, searchEngine }));\n}\n\n// ------------------------------------------------------------\n// Основной цикл\n// ------------------------------------------------------------\nconst allUrls = [];\nconst diagnostics = [];\n\nfor (const engine of searchEngines) {\n    console.log(\"Поисковик:\", engine.name);\n\n    const result = await crawl4aiRequest.call(this, engine.url);\n\n    if (!result.success) {\n        console.log(\"Ошибка:\", engine.name, result.error);\n        diagnostics.push({ searchEngine: engine.name, success: false });\n        continue;\n    }\n\n    const text = extractTextFromHtml(result.html);\n    const urls = extractUrls(text, engine.name);\n\n    console.log(`Поисковик: ${engine.name} | HTML: ${result.html.length} | текст: ${text.length} | URL: ${urls.length}`);\n\n    diagnostics.push({\n        searchEngine: engine.name,\n        success: true,\n        urlsFound: urls.length\n    });\n\n    allUrls.push(...urls);\n}\n\n// Убираем дубликаты\nconst seen = new Set();\nconst uniqueUrls = [];\n\nfor (const item of allUrls) {\n    if (seen.has(item.url)) continue;\n    seen.add(item.url);\n    uniqueUrls.push(item);\n}\n\nconsole.log(\"ИТОГ: уникальных URL =\", uniqueUrls.length);\n\n// Возвращаем ОДИН элемент с массивом web_search\nreturn [{\n    json: {\n        query,\n        web_search: uniqueUrls,\n        diagnostics\n    }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        192
+      ],
+      "id": "720dcd77-a96f-475b-9282-53c16778f2f3",
+      "name": "поиск на краулере"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=   http://host.docker.internal:8000/v1/chat/completions",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  JSON.stringify({\n    provider: $json.provider,\n    model: $json.model,\n    messages: $json.messages,\n    judges: 1\n  })\n}}",
+        "options": {
+          "timeout": 1800000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1408,
+        576
+      ],
+      "id": "09163380-9027-46e2-a4af-f4326491bf8a",
+      "name": "Запрос к AI"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Инициализация движка",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "file_read",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "поиск на краулере",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "создание заданий для краулера",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Разбивка",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "очистка state",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Добавить команды в очередь выполнения",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "file_write",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "создание index для данных",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Разбивка для summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "очистка state": {
+      "main": [
+        [
+          {
+            "node": "препроцессор",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Добавить команды в очередь выполнения": {
+      "main": [
+        [
+          {
+            "node": "препроцессор",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "создание index для данных": {
+      "main": [
+        [
+          {
+            "node": "препроцессор",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Инициализация движка": {
+      "main": [
+        [
+          {
+            "node": "препроцессор",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "препроцессор": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "file_read": {
+      "main": [
+        [
+          {
+            "node": "препроцессор",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "file_write": {
+      "main": [
+        [
+          {
+            "node": "препроцессор",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Добавляем web_searh в глобал": {
+      "main": [
+        [
+          {
+            "node": "препроцессор",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Записываем crawl4ai в глобал": {
+      "main": [
+        [
+          {
+            "node": "препроцессор",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Разбивка для summary": {
+      "main": [
+        [
+          {
+            "node": "summary POST",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "запись summary в глобал ": {
+      "main": [
+        [
+          {
+            "node": "препроцессор",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "summary POST": {
+      "main": [
+        [
+          {
+            "node": "запись summary в глобал ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Разбивка": {
+      "main": [
+        [
+          {
+            "node": "Запрос к AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Записываем AI в глобал": {
+      "main": [
+        [
+          {
+            "node": "препроцессор",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "поиск на краулере": {
+      "main": [
+        [
+          {
+            "node": "Добавляем web_searh в глобал",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Запрос к AI": {
+      "main": [
+        [
+          {
+            "node": "Записываем AI в глобал",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "создание заданий для краулера": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a4fe4d28-ac4d-442a-a0be-703b436971b5",
+  "meta": {
+    "instanceId": "124d0bc77017d9065ccb10bd9bfccbd0ad0d4a0c2235dd3e28b90be99c8b6bd3"
+  },
+  "nodeGroups": [],
+  "id": "Hg2k7SOwIv42ta2B",
+  "tags": []
+}

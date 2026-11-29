@@ -1,0 +1,7 @@
+{
+  "paths": {
+    "templates": "templates",
+    "input": "input",
+    "output": "output"
+  }
+}

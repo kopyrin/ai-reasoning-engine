@@ -1,9 +1,4 @@
-version: '3.8'
-
 services:
-  # ============================================
-  # n8n — оркестратор workflow
-  # ============================================
   n8n:
     image: n8nio/n8n:latest
     container_name: alles_n8n
@@ -20,19 +15,20 @@ services:
       - N8N_PROTOCOL=http
       - WEBHOOK_URL=http://localhost:5678/
       - GENERIC_TIMEZONE=Europe/Moscow
-      - PROJECT_ROOT=/home/node/.n8n-files
-      - PROJECTS_ROOT=/home/node/.n8n-files/projects
+      - NODE_FUNCTION_ALLOW_BUILTIN=*
+      - N8N_RUNNERS_ENABLED=false
+      - N8N_RUNNERS_CODE_ALLOW_ENV=true
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      - PROJECTS_ROOT=${PROJECTS_ROOT}
+      - ACTIVE_PROJECT=${ACTIVE_PROJECT}
     volumes:
-      - ./n8n-data:/home/node/.n8n
-      - ./n8n-files:/home/node/.n8n-files
+      - ./.runtime/n8n-data:/home/node/.n8n
+      - ./projects:/home/node/.n8n-files/projects
     extra_hosts:
       - "host.docker.internal:host-gateway"
     networks:
       - alles_net
 
-  # ============================================
-  # Crawl4AI — веб-краулер
-  # ============================================
   crawl4ai:
     image: unclecode/crawl4ai:latest
     container_name: alles_crawl4ai

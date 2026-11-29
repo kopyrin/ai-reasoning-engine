@@ -10,10 +10,18 @@ import time
 import shutil
 import subprocess
 import webbrowser
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).parent.resolve()
 
+def create_dir(path):
+    path.mkdir(parents=True, exist_ok=True)
+    print(f"  [+] Создана папка: {path.relative_to(ROOT)}")
+
+def create_file(path, content):
+    path.write_text(content, encoding="utf-8")
+    print(f"  [+] Создан файл: {path.relative_to(ROOT)}")
 
 def run(cmd, check=False, capture=False):
     """Запускает команду и возвращает результат."""
@@ -184,25 +192,50 @@ def main():
     else:
         print("  [!] ai_server.py не найден в core/ai_server/")
 
-    # [9/9] Рабочие папки + файлы + браузер
+    # [9/9] ПРОВЕРКА ПРОЕКТОВ (не создаём, если уже есть)
     print()
-    print("[9/9] Настраиваю проект...")
-    input_dir = ROOT / "n8n-files" / "projects" / "маркетинг" / "input"
-    catalog_dir = ROOT / "n8n-files" / "projects" / "маркетинг" / "КАТАЛОГ_СТРАТЕГИЯ"
-    input_dir.mkdir(parents=True, exist_ok=True)
-    catalog_dir.mkdir(parents=True, exist_ok=True)
+    print("[9/9] Проверяю проекты...")
 
-    scenario = ROOT / "scenarios" / "marketing" / "b2b_base" / "scenario.txt"
-    if scenario.exists():
-        shutil.copy(scenario, input_dir)
-        print("  [+] scenario.txt скопирован.")
+    projects_dir = ROOT / "projects"
+    if not projects_dir.is_dir():
+        print(f"  [!] Каталог {projects_dir} не найден. Создайте его и положите туда проекты.")
+        sys.exit(1)
 
-    yaml_file = ROOT / "examples" / "furniture_factory" / "input" / "глава_000.yaml"
-    if yaml_file.exists():
-        shutil.copy(yaml_file, catalog_dir)
-        print("  [+] глава_000.yaml скопирована.")
+    found = []
+    for proj in sorted(projects_dir.iterdir()):
+        if not proj.is_dir():
+            continue
+        pj = proj / "project.json"
+        if pj.exists():
+            found.append(proj.name)
+        else:
+            print(f"  [!] {proj.name}: нет project.json — пропуск")
+
+    if not found:
+        print("  [!] Не найдено ни одного проекта с project.json.")
+        sys.exit(1)
+
+    print(f"  [+] Найдено проектов: {len(found)}")
+    for name in found:
+        print(f"      - {name}")
+
+    # Проверяем, что в активном проекте есть input/
+    active = os.getenv("ACTIVE_PROJECT", "marketing")
+    active_dir = projects_dir / active
+    if not active_dir.is_dir():
+        print(f"  [!] Активный проект '{active}' не найден в projects/.")
+        print(f"      Укажите ACTIVE_PROJECT в .env одним из: {', '.join(found)}")
+        sys.exit(1)
+
+    input_dir = active_dir / "input"
+    if not input_dir.is_dir() or not any(input_dir.glob("*.txt")):
+        print(f"  [!] В {active}/input/ нет *.txt — workflow нечего выполнять.")
+        sys.exit(1)
+
+    print(f"  [+] Активный проект: {active}")
 
     webbrowser.open("http://localhost:5678")
+
 
     print()
     print("=" * 50)

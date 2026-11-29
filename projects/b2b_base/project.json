@@ -1,0 +1,9 @@
+{
+  "paths": {
+    "input": "input",
+    "output": "output",
+    "templates": "templates"
+  },
+  "project": "marketing",
+  "name": "b2b_base"
+}

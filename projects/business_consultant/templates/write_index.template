@@ -1,0 +1,8 @@
+service:file_write;{1}
+AI
+end
+
+service:index_data
+output/
+output/индекс_данных.json
+end
