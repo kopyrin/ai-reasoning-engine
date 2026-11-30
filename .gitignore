@@ -44,3 +44,10 @@ docs/документация.zip
 
 # === AI-сервер: диагностика ===
 core/ai_server/output/
+
+# РїР»Р°С‚РЅРѕРµ Рё Р»РёС‡РЅРѕРµ
+private/
+paid/
+set.ps1
+SET.PS1
+*.zip
