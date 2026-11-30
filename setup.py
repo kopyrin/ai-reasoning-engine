@@ -176,9 +176,27 @@ def main():
     # [6/9] Docker stack
     print()
     print("[6/9] Запускаю n8n и Crawl4AI в Docker...")
-    run("docker compose down")  # Удаляем старые контейнеры
+
+    # 1. Загружаем .env в текущее окружение Python (без сторонних библиотек)
+    env_path = ROOT / ".env"
+    if env_path.exists():
+        for line in env_path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ[k.strip()] = v.strip()
+
+    # 2. Убиваем старые контейнеры (на случай если остались от прошлых запусков)
+    print("  [~] Очищаю старые контейнеры...")
+    run("docker rm -f alles_n8n alles_crawl4ai", capture=True)
+
+    # 3. Останавливаем текущий проект
+    run("docker compose down", capture=True)
+
+    # 4. Запускаем заново
     if not run("docker compose up -d"):
         print("  [!] Ошибка запуска docker compose.")
+        print("  [!] Попробуйте выполнить вручную: docker rm -f alles_n8n alles_crawl4ai && docker compose up -d")
         sys.exit(1)
     print("  [+] Контейнеры запущены.")
 
