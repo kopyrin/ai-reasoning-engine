@@ -12,16 +12,12 @@
 # Запуск:
 #   python report_4_chapter.py
 # ===========================================
-from __future__ import annotations
 
-import io
-import os
-import re
-import sys
-import unicodedata
+# ── Пути ─────────────────────────────────────────────
+from __future__ import annotations
+import io, os, re, sys, unicodedata
 from datetime import datetime
 from pathlib import Path
-
 import yaml
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -32,13 +28,27 @@ from docx.shared import Cm, Pt, RGBColor
 if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
+# ── Динамические пути ──
+ROOT_DIR = Path(__file__).parent.parent.parent.resolve()
+BASE_DIR = Path(__file__).parent  # <--- ДОБАВИТЬ ВОТ ЭТУ СТРОКУ
 
-# ── Пути ─────────────────────────────────────────────
-BASE_DIR = Path(__file__).parent
-CONFIG_PATH = BASE_DIR / "config.yaml"
-DATA_DIR = Path(r"C:\Projects\alles\n8n-files\projects\маркетинг\КАТАЛОГ_СТРАТЕГИЯ")
-OUTPUT = BASE_DIR / "report_4_chapter.docx"
+def load_env():
+    env_path = ROOT_DIR / ".env"
+    if env_path.exists():
+        for line in env_path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ[k.strip()] = v.strip()
 
+load_env()
+ACTIVE_PROJECT = os.environ.get("ACTIVE_PROJECT", "marketing")
+DATA_DIR = ROOT_DIR / "projects" / ACTIVE_PROJECT / "output"
+CONFIG_PATH = Path(__file__).parent / "config.yaml"
+
+# Куда сохранять
+timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M")
+OUTPUT = DATA_DIR / f"{ACTIVE_PROJECT}_Отчет_4_раздела.docx"
 
 # ── Цвета ────────────────────────────────────────────
 NAVY = RGBColor(0x1F, 0x2A, 0x44)
@@ -541,7 +551,12 @@ def main():
     print("Универсальный генератор DOCX (v5.0, plain)")
     print("=" * 60)
 
-    cfg = load_config()
+    # Читаем конфиг (если его нет - используем пустой словарь)
+    cfg = {}
+    if CONFIG_PATH.exists():
+        with open(CONFIG_PATH, encoding="utf-8") as f:
+            cfg = yaml.safe_load(f) or {}
+            
     doc_cfg = cfg.get("document", {})
     doc_title = doc_cfg.get("title", "Отчёт")
     doc_subtitle = doc_cfg.get("subtitle", "")
@@ -673,10 +688,8 @@ def main():
                 add_text(doc, "Нет данных.", italic=True, color=MUTED)
             else:
                 for sec_name, content in items:
-                    # лейбл секции
                     label = section_labels.get(sec_name, None)
                     if label is None:
-                        # не выводим служебные длинные ключи
                         if re.fullmatch(r"[\wА-Яа-яЁё_]+", sec_name) and len(sec_name) > 40:
                             label = ""
                         else:
@@ -689,22 +702,15 @@ def main():
 
             doc.add_page_break()
 
-    # ── Сохранение ──
-    output_path = BASE_DIR / cfg.get("output_filename", "report_4_chapter")
-    if output_path.suffix.lower() != ".docx":
-        output_path = output_path.with_suffix(".docx")
-
+    # ── СОХРАНЕНИЕ (жестко в DATA_DIR) ──
     try:
-        doc.save(output_path)
-        saved = output_path
+        doc.save(OUTPUT)
+        print(f"\n✓ Отчёт создан: {OUTPUT}")
     except PermissionError:
-        stem, ext = os.path.splitext(str(output_path))
-        saved = f"{stem}_{datetime.now().strftime('%Y%m%d_%H%M%S')}{ext or '.docx'}"
-        doc.save(saved)
-        print("⚠ Файл был открыт, сохранено с меткой времени")
-
-    print(f"\n✓ Отчёт создан: {saved}")
-
+        # Если файл открыт в Word, сохраняем с другим именем
+        fallback_output = str(OUTPUT).replace(".docx", "_new.docx")
+        doc.save(fallback_output)
+        print(f"\n⚠ Файл был открыт в Word, сохранено как: {fallback_output}")
 
 if __name__ == "__main__":
     main()

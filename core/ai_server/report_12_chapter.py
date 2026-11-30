@@ -13,15 +13,9 @@
 #   python generate_report_docx.py
 # ===========================================
 from __future__ import annotations
-
-import ast
-import io
-import json
-import os
-import re
-import sys
+import ast, io, json, os, re, sys
 from datetime import datetime
-
+from pathlib import Path
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
 from docx.oxml import OxmlElement
@@ -31,8 +25,25 @@ from docx.shared import Cm, Pt, RGBColor
 if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-DATA_DIR = r"C:\Projects\alles\n8n-files\projects\маркетинг\КАТАЛОГ_СТРАТЕГИЯ"
-OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "report_12_chapter.docx")
+# ── Динамические пути ──
+ROOT_DIR = Path(__file__).parent.parent.parent.resolve()
+
+def load_env():
+    env_path = ROOT_DIR / ".env"
+    if env_path.exists():
+        for line in env_path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ[k.strip()] = v.strip()
+
+load_env()
+ACTIVE_PROJECT = os.environ.get("ACTIVE_PROJECT", "marketing")
+DATA_DIR = ROOT_DIR / "projects" / ACTIVE_PROJECT / "output"
+
+# Куда сохранять
+timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M")
+OUTPUT = DATA_DIR / f"{ACTIVE_PROJECT}_Отчет_24_главы.docx"
 
 NAVY = RGBColor(0x1F, 0x2A, 0x44)
 INK = RGBColor(0x22, 0x22, 0x22)

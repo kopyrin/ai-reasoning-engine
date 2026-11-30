@@ -9,7 +9,7 @@
         0,
         640
       ],
-      "id": "6b37c0e2-0c3b-40d0-8164-fd72680c674f",
+      "id": "b9ff3f0e-ce8d-4973-b234-ca6153be3887",
       "name": "When clicking ‘Execute workflow’"
     },
     {
@@ -210,7 +210,7 @@
                   {
                     "id": "d57e7473-90b2-4af4-9f95-a7867c543208",
                     "leftValue": "={{ $json.service }}",
-                    "rightValue": "summary",
+                    "rightValue": "reports",
                     "operator": {
                       "type": "string",
                       "operation": "equals",
@@ -231,7 +231,7 @@
         592,
         528
       ],
-      "id": "4ead5e35-742a-41d1-aae7-fddeb97befbc",
+      "id": "1eac4535-2b50-47ac-bd96-a387a7bdbaed",
       "name": "Switch"
     },
     {
@@ -244,7 +244,7 @@
         1216,
         784
       ],
-      "id": "0b46eaac-4665-44b0-8a01-18c68ed0bb5d",
+      "id": "4de129af-971c-4c32-bb24-459ad2dadc77",
       "name": "очистка state"
     },
     {
@@ -257,7 +257,7 @@
         1216,
         992
       ],
-      "id": "0f9fe01b-705e-4aa5-be50-ee66ea3205dd",
+      "id": "685555f4-a9ed-42fa-8753-3cf6dc7febe6",
       "name": "Добавить команды в очередь выполнения"
     },
     {
@@ -270,7 +270,7 @@
         1216,
         1392
       ],
-      "id": "1d2cdf19-116b-497f-9e03-a844f9cebc92",
+      "id": "45b50283-8f1d-4cd9-91fe-d24f34995499",
       "name": "создание index для данных"
     },
     {
@@ -283,7 +283,7 @@
         208,
         640
       ],
-      "id": "51471415-90ad-4191-a032-9c9c4c7f4c45",
+      "id": "17fb7eff-aea8-4150-9227-459cae04e0b3",
       "name": "Инициализация движка"
     },
     {
@@ -296,7 +296,7 @@
         448,
         640
       ],
-      "id": "7c498d1e-a031-4755-9e11-ad2e8eace81e",
+      "id": "86a07ecf-661e-4577-9890-80056685e18d",
       "name": "препроцессор"
     },
     {
@@ -309,22 +309,9 @@
         1216,
         0
       ],
-      "id": "0bc7d9e6-db36-4a3f-9559-f2388ebedbf9",
+      "id": "81d4cd1a-62fd-4278-910c-e2bc5f779e04",
       "name": "file_read",
       "alwaysOutputData": true
-    },
-    {
-      "parameters": {
-        "jsCode": "// ============================================================\n// РАЗВОРАЧИВАЕМ URL ИЗ ГЛОБАЛА В ОТДЕЛЬНЫЕ ЗАДАНИЯ\n// ============================================================\n\nconst state = $getWorkflowStaticData('global');\nconst globalData = state.content?.[0] || {};\n\nconst webSearch = globalData.web_search;\n\nif (!Array.isArray(webSearch)) {\n    console.log('❌ web_search не найден или не массив');\n    return [{\n        json: {\n            error: 'web_search не найден или не является массивом'\n        }\n    }];\n}\n\nconst jobs = webSearch\n    .filter(item => item && typeof item.url === 'string' && item.url.trim())\n    .map(item => ({\n        json: {\n            url: item.url.trim(),\n            searchEngine: item.searchEngine || 'unknown'\n        }\n    }));\n\nif (!jobs.length) {\n    console.log('❌ В web_search нет URL');\n    return [{\n        json: {\n            error: 'В web_search нет URL'\n        }\n    }];\n}\n\nconsole.log(`✅ Создано заданий для Readability: ${jobs.length}`);\n\nreturn jobs;"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1216,
-        384
-      ],
-      "id": "a8f3fa0d-ff45-403e-bb4a-ac71636fa9df",
-      "name": "создание заданий для краулера"
     },
     {
       "parameters": {
@@ -336,7 +323,7 @@
         1216,
         1184
       ],
-      "id": "b5ef9e5b-3f1d-47dc-9de6-8ae7eb15ab08",
+      "id": "6cf51fe5-d70d-4804-93d3-8c6a506a6506",
       "name": "file_write"
     },
     {
@@ -349,7 +336,7 @@
         1392,
         192
       ],
-      "id": "51a30e06-140f-4360-b2ee-800ec7f4820c",
+      "id": "8d2db6e8-c7f0-4490-8645-982b98166661",
       "name": "Добавляем web_searh в глобал"
     },
     {
@@ -362,52 +349,8 @@
         1584,
         384
       ],
-      "id": "c1c3cb0c-5df4-439a-8d70-875cecef47d3",
+      "id": "6d02ba7a-f8e9-49f4-978c-e81188683cf9",
       "name": "Записываем crawl4ai в глобал"
-    },
-    {
-      "parameters": {
-        "jsCode": "const parts = ($json.command || \"\").split(\";\");\n\nconst section  = parts[0] || \"\";\nconst provider = parts[1] || \"\";\n\nconst providers = {\n\n    jina: {\n        url: \"https://r.jina.ai/http://\",\n        method: \"GET\"\n    },\n\n    crawl4ai: {\n        url: \"http://host.docker.internal:11235/md\",\n        method: \"POST\"\n    }\n\n};\n\nconst cfg = providers[provider];\n\nif (!cfg) {\n    throw new Error(`Неизвестный сервис summary: ${provider}`);\n}\n\nconst data = $json.global?.[0]?.[section];\n\nif (!Array.isArray(data)) {\n    throw new Error(`Раздел \"${section}\" не найден.`);\n}\n\nconst jobs = [];\n\nfor (const item of data) {\n\n    if (!item.url) continue;\n\n    if (cfg.method === \"GET\") {\n\n        jobs.push({\n            json: {\n                url: cfg.url + item.url\n            }\n        });\n\n    } else {\n\n        jobs.push({\n            json: {\n                url: cfg.url,\n                body: {\n                    url: item.url,\n                    f: \"fit\"\n                }\n            }\n        });\n\n    }\n\n}\n\nreturn jobs;"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1248,
-        1584
-      ],
-      "id": "528b6074-5a07-4b9d-9b50-6849c012762a",
-      "name": "Разбивка для summary"
-    },
-    {
-      "parameters": {
-        "jsCode": "return [{\n    json: {\n        summary: items.map(item => ({\n            url: item.json.url || \"\",\n            summary:\n                item.json.data ||\n                item.json.text ||\n                item.json.markdown ||\n                item.json.content ||\n                \"\"\n        }))\n    }\n}];"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1632,
-        1584
-      ],
-      "id": "cda65ee0-2128-438d-acb5-40452fe4ceb0",
-      "name": "запись summary в глобал "
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "=={{ $json.url }}",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ $json.body }}",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.4,
-      "position": [
-        1440,
-        1584
-      ],
-      "id": "847ff37e-3c62-4bae-8a81-d89ffcba2022",
-      "name": "summary POST"
     },
     {
       "parameters": {
@@ -419,7 +362,7 @@
         1216,
         576
       ],
-      "id": "b90a0082-2d0d-4221-a01a-4a1315254622",
+      "id": "2948b3a5-2481-4f35-9608-59b69f9802c6",
       "name": "Разбивка"
     },
     {
@@ -432,7 +375,7 @@
         1584,
         576
       ],
-      "id": "4154ccb3-588f-4728-9c75-965c9059da8d",
+      "id": "5c70b53b-8f08-42c3-b594-0e24264709d3",
       "name": "Записываем AI в глобал"
     },
     {
@@ -445,7 +388,7 @@
         1216,
         192
       ],
-      "id": "720dcd77-a96f-475b-9282-53c16778f2f3",
+      "id": "f51a8799-ed67-47ab-b4bc-cea164f79462",
       "name": "поиск на краулере"
     },
     {
@@ -465,8 +408,63 @@
         1408,
         576
       ],
-      "id": "09163380-9027-46e2-a4af-f4326491bf8a",
+      "id": "2c5e59f1-3825-4e2d-99bd-5cf3660665ab",
       "name": "Запрос к AI"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n// РАЗВОРАЧИВАЕМ URL ИЗ ГЛОБАЛА В ОТДЕЛЬНЫЕ ЗАДАНИЯ\n// ============================================================\n\nconst state = $getWorkflowStaticData('global');\nconst globalData = state.content?.[0] || {};\n\nconst webSearch = globalData.web_search;\n\nif (!Array.isArray(webSearch)) {\n    console.log('❌ web_search не найден или не массив');\n    return [{\n        json: {\n            error: 'web_search не найден или не является массивом'\n        }\n    }];\n}\n\nconst jobs = webSearch\n    .filter(item => item && typeof item.url === 'string' && item.url.trim())\n    .map(item => ({\n        json: {\n            url: item.url.trim(),\n            searchEngine: item.searchEngine || 'unknown'\n        }\n    }));\n\nif (!jobs.length) {\n    console.log('❌ В web_search нет URL');\n    return [{\n        json: {\n            error: 'В web_search нет URL'\n        }\n    }];\n}\n\nconsole.log(`✅ Создано заданий для Readability: ${jobs.length}`);\n\nreturn jobs;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        384
+      ],
+      "id": "5dade5b2-0812-4d38-9817-bf78aa40f85b",
+      "name": "создание заданий для readability"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/generate-report/4",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": []
+        },
+        "options": {
+          "timeout": 100000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1216,
+        1632
+      ],
+      "id": "546a9e36-d49a-423e-843b-35a92794edc8",
+      "name": "Создать отчет 4 главы"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/generate-report/12",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": []
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1456,
+        1632
+      ],
+      "id": "62e8f0ec-2108-4ad8-9447-6521c52b65e0",
+      "name": "Создать отчет 12 глав"
     }
   ],
   "pinData": {},
@@ -500,7 +498,7 @@
         ],
         [
           {
-            "node": "создание заданий для краулера",
+            "node": "создание заданий для readability",
             "type": "main",
             "index": 0
           }
@@ -542,7 +540,7 @@
         ],
         [
           {
-            "node": "Разбивка для summary",
+            "node": "Создать отчет 4 главы",
             "type": "main",
             "index": 0
           }
@@ -648,39 +646,6 @@
         ]
       ]
     },
-    "Разбивка для summary": {
-      "main": [
-        [
-          {
-            "node": "summary POST",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "запись summary в глобал ": {
-      "main": [
-        [
-          {
-            "node": "препроцессор",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "summary POST": {
-      "main": [
-        [
-          {
-            "node": "запись summary в глобал ",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Разбивка": {
       "main": [
         [
@@ -725,9 +690,26 @@
         ]
       ]
     },
-    "создание заданий для краулера": {
+    "Создать отчет 4 главы": {
       "main": [
-        []
+        [
+          {
+            "node": "Создать отчет 12 глав",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Создать отчет 12 глав": {
+      "main": [
+        [
+          {
+            "node": "препроцессор",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },
@@ -736,11 +718,11 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "a4fe4d28-ac4d-442a-a0be-703b436971b5",
+  "versionId": "f56eb903-04c9-47d0-948d-b2a29b0555ce",
   "meta": {
-    "instanceId": "124d0bc77017d9065ccb10bd9bfccbd0ad0d4a0c2235dd3e28b90be99c8b6bd3"
+    "instanceId": "f719c1f2593e08218f3091ef84ca3f32f4c996a03f033f74d44ff1635b0bab57"
   },
   "nodeGroups": [],
-  "id": "Hg2k7SOwIv42ta2B",
+  "id": "XTeF45nZnEfbP1Wr",
   "tags": []
 }
