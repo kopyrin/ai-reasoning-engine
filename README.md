@@ -147,12 +147,12 @@
 
 ## 🚀 Quick Start
 
-### Одна команда — и всё работает
+### Одна команда — и всё работает (Для Windows)
 
 ```
 git clone https://github.com/kopyrin/ai-reasoning-engine.git
 cd ai-reasoning-engine
-python setup.py
+install.bat
 ```
 
 Скрипт сам:
@@ -160,6 +160,7 @@ python setup.py
 - Создаст `.env` из шаблона и добавит `PROJECTS_ROOT` / `ACTIVE_PROJECT`
 - Проверит Python и установит зависимости
 - Запустит Ollama (если установлен)
+- Перед запуском убедитесь, что скачана модель: ollama run qwen2.5:7b
 - Поднимет n8n + Crawl4AI в Docker
 - Дождётся готовности сервисов
 - Запустит AI-сервер локально (Python, порт 8000)

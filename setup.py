@@ -15,6 +15,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.resolve()
 
+def port_is_free(port, host="127.0.0.1"):
+    """Проверяет, свободен ли порт. True — свободен, False — занят."""
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.settimeout(0.5)
+        return s.connect_ex((host, port)) != 0
+
 def create_dir(path):
     path.mkdir(parents=True, exist_ok=True)
     print(f"  [+] Создана папка: {path.relative_to(ROOT)}")
@@ -122,21 +129,48 @@ def main():
     # [5/9] Ollama
     print()
     print("[5/9] Проверяю Ollama...")
-    if not shutil.which("ollama"):
+    ollama_path = shutil.which("ollama")
+
+    if not ollama_path:
+        # На Windows shutil.which может не найти, если нет в PATH, ищем в стандартных местах
+        if sys.platform == "win32":
+            possible_paths = [
+                Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Ollama" / "ollama.exe",
+                Path("C:/Program Files/Ollama/ollama.exe"),
+                Path("C:/Program Files (x86)/Ollama/ollama.exe"),
+            ]
+            for p in possible_paths:
+                if p.exists():
+                    ollama_path = str(p)
+                    break
+
+    if not ollama_path:
         print("  [!] Ollama не найден. Не критично — можно использовать")
         print("      облачные провайдеры (OpenRouter, Groq, Cloudflare).")
         print("      Установка: https://ollama.com/download")
     else:
         if not check_port("http://localhost:11434/api/tags"):
             print("  [~] Запускаю Ollama в фоне...")
-            if sys.platform == "win32":
-                subprocess.Popen(
-                    ["C:\\Program Files\\Ollama\\Ollama.exe"],
-                    creationflags=subprocess.DETACHED_PROCESS
-                )
-            else:
-                subprocess.Popen(["ollama", "serve"])
-            time.sleep(3)
+            try:
+                if sys.platform == "win32":
+                    # Запускаем через путь, который нашли
+                    subprocess.Popen(
+                        [ollama_path, "serve"],
+                        creationflags=subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL
+                    )
+                else:
+                    subprocess.Popen(
+                        [ollama_path, "serve"],
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL
+                    )
+                time.sleep(3)
+            except Exception as e:
+                print(f"  [!] Не удалось запустить Ollama автоматически: {e}")
+                print("      Запустите Ollama вручную и нажмите Enter...")
+                input()
         print("  [+] Ollama работает.")
 
     # [6/9] Docker stack
@@ -260,4 +294,19 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--check" in sys.argv:
+        print("Режим проверки: ничего не запускаю.\n")
+        print(f"  Python: {sys.version.split()[0]}")
+        print(f"  Docker: {'OK' if run('docker ps', capture=True) else 'НЕ ЗАПУЩЕН'}")
+        print(f"  Ollama: {'OK' if shutil.which('ollama') else 'НЕ НАЙДЕН (опционально)'}")
+        print(f"  Порт 5678: {'свободен' if port_is_free(5678) else 'ЗАНЯТ'}")
+        print(f"  Порт 8000: {'свободен' if port_is_free(8000) else 'ЗАНЯТ'}")
+        sys.exit(0)
+
+    # Проверка: если стек уже запущен и не передан флаг --restart
+    if "--restart" not in sys.argv and not port_is_free(5678) and not port_is_free(8000):
+        print("Стек уже запущен. Используйте --restart, чтобы перезапустить.")
+        webbrowser.open("http://localhost:5678")
+        sys.exit(0)
+
     main()
