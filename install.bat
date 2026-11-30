@@ -4,40 +4,40 @@ chcp 65001 >nul
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
 
-title AI Reasoning Engine - РЈСЃС‚Р°РЅРѕРІРєР°
+title AI Reasoning Engine - Установка
 
 echo.
 echo ==================================================
-echo   AI REASONING ENGINE - РЈРЎРўРђРќРћР’РљРђ (Windows)
+echo   AI REASONING ENGINE - УСТАНОВКА (Windows)
 echo ==================================================
 echo.
 
-REM === 1. РџСЂРѕРІРµСЂРєР° Python ===
-echo [1/4] РџСЂРѕРІРµСЂСЏСЋ Python 3.11+...
+REM === 1. Проверка Python ===
+echo [1/4] Проверяю Python 3.11+...
 python -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)" >nul 2>&1
 if errorlevel 1 goto PYTHON_PROBLEM
 
 for /f "tokens=*" %%v in ('python -c "import sys;print(sys.version.split()[0])"') do set PYVER=%%v
-echo   [+] Python !PYVER! РЅР°Р№РґРµРЅ.
+echo   [+] Python !PYVER! найден.
 goto CHECK_DOCKER
 
 :PYTHON_PROBLEM
-REM РџСЂРѕРІРµСЂРёРј, РµСЃС‚СЊ Р»Рё python РІРѕРѕР±С‰Рµ (РјРѕР¶РµС‚ Р±С‹С‚СЊ СЃС‚Р°СЂР°СЏ РІРµСЂСЃРёСЏ)
+REM Проверим, есть ли python вообще (может быть старая версия)
 python --version >nul 2>&1
 if errorlevel 1 goto NO_PYTHON
-REM Python РµСЃС‚СЊ, РЅРѕ РІРµСЂСЃРёСЏ < 3.11
+REM Python есть, но версия < 3.11
 for /f "tokens=*" %%v in ('python -c "import sys;print(sys.version.split()[0])"') do set PYVER=%%v
-echo   [!] РќР°Р№РґРµРЅ Python !PYVER!, РЅСѓР¶РµРЅ 3.11+.
-echo   РћР±РЅРѕРІРёС‚Рµ Python: https://www.python.org/downloads/windows/
+echo   [!] Найден Python !PYVER!, нужен 3.11+.
+echo   Обновите Python: https://www.python.org/downloads/windows/
 start https://www.python.org/downloads/windows/
 pause
 exit /b 1
 
 :NO_PYTHON
-echo   [!] Python РЅРµ РЅР°Р№РґРµРЅ.
+echo   [!] Python не найден.
 echo.
-echo   РЈСЃС‚Р°РЅРѕРІРёС‚Рµ Python 3.11+ СЃ https://www.python.org/downloads/windows/
-echo   Р’РђР–РќРћ: РїСЂРё СѓСЃС‚Р°РЅРѕРІРєРµ РѕС‚РјРµС‚СЊС‚Рµ РіР°Р»РѕС‡РєСѓ "Add python.exe to PATH".
+echo   Установите Python 3.11+ с https://www.python.org/downloads/windows/
+echo   ВАЖНО: при установке отметьте галочку "Add python.exe to PATH".
 echo.
 start https://www.python.org/downloads/windows/
 pause
@@ -45,36 +45,36 @@ exit /b 1
 
 :CHECK_DOCKER
 echo.
-echo [2/4] РџСЂРѕРІРµСЂСЏСЋ Docker...
+echo [2/4] Проверяю Docker...
 where docker >nul 2>&1
 if errorlevel 1 goto NO_DOCKER
 
 docker info >nul 2>&1
 if errorlevel 1 goto DOCKER_NOT_RUNNING
-echo   [+] Docker Р·Р°РїСѓС‰РµРЅ.
+echo   [+] Docker запущен.
 goto CHECK_OLLAMA
 
 :NO_DOCKER
-echo   [!] Docker РЅРµ РЅР°Р№РґРµРЅ.
+echo   [!] Docker не найден.
 echo.
-echo   РЈСЃС‚Р°РЅРѕРІРёС‚Рµ Docker Desktop: https://www.docker.com/products/docker-desktop/
-echo   РџРѕСЃР»Рµ СѓСЃС‚Р°РЅРѕРІРєРё Р·Р°РїСѓСЃС‚РёС‚Рµ Docker Desktop Рё РїРѕРІС‚РѕСЂРёС‚Рµ install.bat.
+echo   Установите Docker Desktop: https://www.docker.com/products/docker-desktop/
+echo   После установки запустите Docker Desktop и повторите install.bat.
 echo.
 start https://www.docker.com/products/docker-desktop/
 pause
 exit /b 1
 
 :DOCKER_NOT_RUNNING
-echo   [!] Docker СѓСЃС‚Р°РЅРѕРІР»РµРЅ, РЅРѕ РЅРµ Р·Р°РїСѓС‰РµРЅ.
-echo   Р—Р°РїСѓСЃРєР°СЋ Docker Desktop...
+echo   [!] Docker установлен, но не запущен.
+echo   Запускаю Docker Desktop...
 if exist "C:\Program Files\Docker\Docker\Docker Desktop.exe" (
     start "" "C:\Program Files\Docker\Docker\Docker Desktop.exe"
 ) else (
-    echo   [!] РќРµ РЅР°С€С‘Р» Docker Desktop.exe. Р—Р°РїСѓСЃС‚РёС‚Рµ РІСЂСѓС‡РЅСѓСЋ.
+    echo   [!] Не нашёл Docker Desktop.exe. Запустите вручную.
     pause
     exit /b 1
 )
-echo   [~] Р–РґСѓ Р·Р°РїСѓСЃРєР° Docker (РґРѕ 3 РјРёРЅСѓС‚)...
+echo   [~] Жду запуска Docker (до 3 минут)...
 set /a TRY=0
 :WAIT_DOCKER
 timeout /t 5 /nobreak >nul
@@ -82,36 +82,36 @@ docker info >nul 2>&1
 if not errorlevel 1 goto DOCKER_READY
 set /a TRY+=1
 if !TRY! GEQ 36 goto DOCKER_TIMEOUT
-echo   [~] Р–РґСѓ... (!TRY! x 5 СЃРµРє)
+echo   [~] Жду... (!TRY! x 5 сек)
 goto WAIT_DOCKER
 
 :DOCKER_READY
-echo   [+] Docker РіРѕС‚РѕРІ.
+echo   [+] Docker готов.
 goto CHECK_OLLAMA
 
 :DOCKER_TIMEOUT
-echo   [!] Docker РЅРµ Р·Р°РїСѓСЃС‚РёР»СЃСЏ Р·Р° 3 РјРёРЅСѓС‚С‹.
-echo   РћС‚РєСЂРѕР№С‚Рµ Docker Desktop РІСЂСѓС‡РЅСѓСЋ Рё РїРѕРІС‚РѕСЂРёС‚Рµ install.bat.
+echo   [!] Docker не запустился за 3 минуты.
+echo   Откройте Docker Desktop вручную и повторите install.bat.
 pause
 exit /b 1
 
 :CHECK_OLLAMA
 echo.
-echo [3/4] РџСЂРѕРІРµСЂСЏСЋ Ollama (РѕРїС†РёРѕРЅР°Р»СЊРЅРѕ)...
+echo [3/4] Проверяю Ollama (опционально)...
 where ollama >nul 2>&1
 if errorlevel 1 goto NO_OLLAMA
 
-echo   [+] Ollama РЅР°Р№РґРµРЅ.
+echo   [+] Ollama найден.
 goto RUN_SETUP
 
 :NO_OLLAMA
-echo   [!] Ollama РЅРµ РЅР°Р№РґРµРЅ. РќРµ РєСЂРёС‚РёС‡РЅРѕ.
-echo       Р‘СѓРґРµС‚ РёСЃРїРѕР»СЊР·РѕРІР°РЅ РѕР±Р»Р°С‡РЅС‹Р№ СЂРµР¶РёРј ^(РєР»СЋС‡Рё РІ .env^).
-echo       РЈСЃС‚Р°РЅРѕРІРєР° Ollama: https://ollama.com/download
+echo   [!] Ollama не найден. Не критично.
+echo       Будет использован облачный режим ^(ключи в .env^).
+echo       Установка Ollama: https://ollama.com/download
 
 :RUN_SETUP
 echo.
-echo [4/4] Р—Р°РїСѓСЃРєР°СЋ setup.py...
+echo [4/4] Запускаю setup.py...
 echo.
 python setup.py
 set EXITCODE=%ERRORLEVEL%
@@ -119,13 +119,13 @@ set EXITCODE=%ERRORLEVEL%
 echo.
 if %EXITCODE% NEQ 0 (
     echo ==================================================
-    echo   РЈРЎРўРђРќРћР’РљРђ Р—РђР’Р•Р РЁРР›РђРЎР¬ РЎ РћРЁРР‘РљРћР™ ^(РєРѕРґ %EXITCODE%^)
+    echo   УСТАНОВКА ЗАВЕРШИЛАСЬ С ОШИБКОЙ ^(код %EXITCODE%^)
     echo ==================================================
-    echo   РџСЂРёС€Р»РёС‚Рµ С„Р°Р№Р» setup.log РІ Telegram @kopyrinigor
+    echo   Пришлите файл setup.log в Telegram @kopyrinigor
     echo.
 ) else (
     echo ==================================================
-    echo   Р“РћРўРћР’Рћ
+    echo   ГОТОВО
     echo ==================================================
 )
 

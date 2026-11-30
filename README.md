@@ -175,7 +175,7 @@ install.bat
 
 Через 90 минут в `projects/marketing/output/` появятся `глава_001.yaml` … `глава_025.yaml`.
 
-### Предварительные требования
+### Предварительные требования (install.bat все проверит)
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (для n8n и Crawl4AI)
 - Python 3.11+ (для AI-сервера)
@@ -274,7 +274,8 @@ ai-reasoning-engine/
 │   ├── ARCHITECTURE.md
 │   └── SCENARIO_GUIDE.md
 │
-├── setup.py                     # Автоустановка
+├── setup.py                     
+├── install.bat                  # Автоустановка
 ├── docker-compose.yml           # Запуск стека одной командой
 ├── requirements.txt             # Python-зависимости
 ├── .env.example                 # Шаблон переменных
