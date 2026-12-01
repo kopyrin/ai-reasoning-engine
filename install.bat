@@ -1,6 +1,6 @@
 cls
 @echo off
-chcp 65001 >nul
+chcp 1251 >nul
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
 
@@ -20,7 +20,7 @@ if errorlevel 1 goto PYTHON_PROBLEM
 for /f "tokens=*" %%v in ('python -c "import sys;print(sys.version.split()[0])"') do set PYVER=%%v
 echo   [+] Python !PYVER! найден.
 goto CHECK_DOCKER
-
+exit
 :PYTHON_PROBLEM
 REM Проверим, есть ли python вообще (может быть старая версия)
 python --version >nul 2>&1
