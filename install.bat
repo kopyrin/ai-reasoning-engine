@@ -13,7 +13,7 @@ echo ==================================================
 echo.
 
 REM === 1. Проверка Python ===
-echo [1/4] Проверяю Python 3.11+...
+echo [1/12] Проверяю Python 3.11+...
 python -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)" >nul 2>&1
 if errorlevel 1 goto PYTHON_PROBLEM
 
@@ -45,7 +45,7 @@ exit /b 1
 
 :CHECK_DOCKER
 echo.
-echo [2/4] Проверяю Docker...
+echo [2/12] Проверяю Docker...
 where docker >nul 2>&1
 if errorlevel 1 goto NO_DOCKER
 
@@ -97,7 +97,7 @@ exit /b 1
 
 :CHECK_OLLAMA
 echo.
-echo [3/4] Проверяю Ollama (опционально)...
+echo [3/12] Проверяю Ollama (опционально)...
 where ollama >nul 2>&1
 if errorlevel 1 goto NO_OLLAMA
 
@@ -111,7 +111,7 @@ echo       Установка Ollama: https://ollama.com/download
 
 :RUN_SETUP
 echo.
-echo [4/4] Запускаю setup.py...
+echo [4/12] Запускаю setup.py...
 echo.
 python setup.py
 set EXITCODE=%ERRORLEVEL%

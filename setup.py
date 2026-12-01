@@ -63,7 +63,7 @@ def main():
     print("=" * 50)
     print()
 
-    # [1/9] Docker
+    # [5/12] Docker
     print("[1/9] Проверяю Docker Desktop...")
     if not run("docker ps", capture=True):
         print("  [!] Docker не запущен. Открываю Docker Desktop...")
@@ -86,7 +86,7 @@ def main():
             sys.exit(1)
     print("  [+] Docker готов.")
 
-    # [2/9] Python (мы уже в Python, но проверим версию)
+    # [6/12] Python (мы уже в Python, но проверим версию)
     print()
     print("[2/9] Проверяю Python...")
     print(f"  [+] Python {sys.version.split()[0]}")
@@ -109,7 +109,7 @@ def main():
     else:
         print("  [+] .env уже существует.")
 
-    # [4/9] Python-зависимости
+    # [7/12] Python-зависимости
     print()
     print("[4/9] Проверяю Python-зависимости AI-сервера...")
     try:
@@ -126,31 +126,30 @@ def main():
         else:
             print("  [!] requirements.txt не найден.")
 
-    # [5/9] Ollama
+    # [8/12] Ollama
     print()
-    print("[5/9] Проверяю Ollama...")
+    print("[8/12] Проверяю Ollama...")
     ollama_path = shutil.which("ollama")
 
-    if not ollama_path:
-        # На Windows shutil.which может не найти, если нет в PATH, ищем в стандартных местах
-        if sys.platform == "win32":
-            possible_paths = [
-                Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Ollama" / "ollama.exe",
-                Path("C:/Program Files/Ollama/ollama.exe"),
-                Path("C:/Program Files (x86)/Ollama/ollama.exe"),
-            ]
-            for p in possible_paths:
-                if p.exists():
-                    ollama_path = str(p)
-                    break
+    if not ollama_path and sys.platform == "win32":
+        possible_paths = [
+            Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Ollama" / "ollama.exe",
+            Path("C:/Program Files/Ollama/ollama.exe"),
+            Path("C:/Program Files (x86)/Ollama/ollama.exe"),
+        ]
+        for p in possible_paths:
+            if p.exists():
+                ollama_path = str(p)
+                break
 
     if not ollama_path:
         print("  [!] Ollama не найден. Не критично — можно использовать")
         print("      облачные провайдеры (OpenRouter, Groq, Cloudflare).")
         print("      Установка: https://ollama.com/download")
     else:
+        # Жесткая проверка: запускаем, если не отвечает
         if not check_port("http://localhost:11434/api/tags"):
-            print("  [~] Запускаю Ollama в фоне...")
+            print("  [~] Ollama не отвечает. Запускаю в фоне...")
             try:
                 if sys.platform == "win32":
                     # Запускаем через путь, который нашли
@@ -166,14 +165,31 @@ def main():
                         stdout=subprocess.DEVNULL,
                         stderr=subprocess.DEVNULL
                     )
-                time.sleep(3)
+                
+                # Ждем, пока Ollama поднимется (до 30 секунд)
+                print("  [~] Жду запуска Ollama (до 30 сек)...")
+                ollama_ready = False
+                for i in range(6):
+                    time.sleep(5)
+                    if check_port("http://localhost:11434/api/tags"):
+                        print("  [+] Ollama запущена и отвечает.")
+                        ollama_ready = True
+                        break
+                    print(f"  [~] Жду Ollama... ({(i + 1) * 5}/30 сек)")
+                
+                if not ollama_ready:
+                    print("  [!] Ollama не запустилась за 30 сек.")
+                    print("  [!] Попробуйте запустить 'ollama serve' вручную в отдельном окне.")
+                    print("  [~] Нажмите Enter, чтобы продолжить (возможно, вы используете облачную модель)...")
+                    input()
             except Exception as e:
                 print(f"  [!] Не удалось запустить Ollama автоматически: {e}")
                 print("      Запустите Ollama вручную и нажмите Enter...")
                 input()
-        print("  [+] Ollama работает.")
+        else:
+            print("  [+] Ollama уже работает.")
 
-    # [6/9] Docker stack
+    # [9/12] Docker stack
     print()
     print("[6/9] Запускаю n8n и Crawl4AI в Docker...")
 
@@ -200,7 +216,7 @@ def main():
         sys.exit(1)
     print("  [+] Контейнеры запущены.")
 
-    # [7/9] Ожидание n8n
+    # [10/12] Ожидание n8n
     print()
     print("[7/9] Жду готовности n8n...")
     for i in range(24):
@@ -214,37 +230,63 @@ def main():
         print("  [!] Проверьте: docker compose logs n8n")
         sys.exit(1)
 
-    # [8/9] ЗАПУСК AI-СЕРВЕРА
+    # [11/12] ЗАПУСК AI-СЕРВЕРА
     print()
     print("[8/9] Запускаю AI-сервер локально (порт 8000)...")
     ai_dir = ROOT / "core" / "ai_server"
-    if (ai_dir / "ai_server.py").exists():
-        if sys.platform == "win32":
-            subprocess.Popen(
-                [sys.executable, "ai_server.py"],
-                cwd=ai_dir,
-                creationflags=subprocess.CREATE_NEW_CONSOLE
-            )
-        else:
-            subprocess.Popen(
-                [sys.executable, "ai_server.py"],
-                cwd=ai_dir
-            )
-        print("  [~] Жду готовности AI-сервера (до 30 сек)...")
-        for i in range(6):
-            time.sleep(5)
-            if check_port("http://localhost:8000/health"):
-                print(f"  [+] AI-сервер готов на http://localhost:8000")
-                break
-            print(f"  [~] Жду... ({(i + 1) * 5}/30 сек)")
-        else:
-            print("  [!] AI-сервер не ответил за 30 сек.")
-            print("  [~] Возможно, ещё собирается пул моделей — это нормально.")
-            print("  [~] Проверьте окно AI Server через 1-2 минуты.")
-    else:
+    
+    if not (ai_dir / "ai_server.py").exists():
         print("  [!] ai_server.py не найден в core/ai_server/")
+        sys.exit(1)
 
-    # [9/9] ПРОВЕРКА ПРОЕКТОВ (не создаём, если уже есть)
+    if sys.platform == "win32":
+        subprocess.Popen(
+            [sys.executable, "ai_server.py"],
+            cwd=ai_dir,
+            creationflags=subprocess.CREATE_NEW_CONSOLE
+        )
+    else:
+        subprocess.Popen(
+            [sys.executable, "ai_server.py"],
+            cwd=ai_dir
+        )
+        
+    print("  [~] Жду готовности AI-сервера и сборки пула моделей (до 60 сек)...")
+    
+    import json
+    import urllib.request
+    
+    ai_ready = False
+    for i in range(12): # 12 раз по 5 секунд = 60 секунд
+        time.sleep(5)
+        try:
+            req = urllib.request.urlopen("http://localhost:8000/health", timeout=2)
+            data = json.loads(req.read().decode())
+            
+            if data.get("status") == "ok" and data.get("models_count", 0) > 0:
+                print(f"  [+] AI-сервер готов! Доступно моделей: {data['models_count']} ({', '.join(data['models'])})")
+                ai_ready = True
+                break
+            elif data.get("status") == "error":
+                print(f"  [~] Жду модели... ({(i + 1) * 5}/60 сек)")
+                
+        except Exception:
+            pass # Сервер еще запускается
+            
+    if not ai_ready:
+        print()
+        print("  [!] ОШИБКА: AI-сервер запустился, но НЕ НАШЕЛ НИ ОДНОЙ РАБОЧЕЙ МОДЕЛИ.")
+        print("  [!] Без модели движок не сможет генерировать текст.")
+        print("  [!] Проверьте:")
+        print("      1. Запущена ли Ollama? (http://localhost:11434)")
+        print("      2. Скачана ли модель? Выполните: ollama run qwen2.5:7b")
+        print("      3. Или добавьте ключ облачного провайдера в .env (например, OPENROUTER_API_KEY)")
+        print()
+        print("  [~] Установка прервана. Нажмите Enter для выхода...")
+        input()
+        sys.exit(1)
+
+    # [12/12] ПРОВЕРКА ПРОЕКТОВ (не создаём, если уже есть)
     print()
     print("[9/9] Проверяю проекты...")
 

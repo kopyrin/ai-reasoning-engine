@@ -82,7 +82,23 @@ class ChatRequest(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "project": ACTIVE_PROJECT}
+    # Ищем инстанс "all"
+    with _instances_lock:
+        analyzer = _instances.get(("all", None))
+    
+    # Если инстанс еще не создан (сервер только поднялся) или пул пуст
+    if not analyzer or analyzer.no_models:
+        return {"status": "error", "message": "Нет доступных моделей", "models_count": 0}
+        
+    # Достаем список активных моделей
+    models = [m for _, m in getattr(analyzer, "active_models", [])]
+    
+    return {
+        "status": "ok", 
+        "project": ACTIVE_PROJECT,
+        "models_count": len(models),
+        "models": models
+    }
 
 # ── РОУТЫ ДЛЯ ГЕНЕРАЦИИ ОТЧЕТОВ ──
 @app.post("/api/generate-report/4")
