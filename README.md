@@ -152,7 +152,7 @@
 ```
 git clone https://github.com/kopyrin/ai-reasoning-engine.git
 cd ai-reasoning-engine
-install.bat
+start.bat
 ```
 
 Скрипт сам:
@@ -167,6 +167,17 @@ install.bat
 - Проверит, что проекты в `projects/` на месте
 - Откроет n8n в браузере
 
+Шпаргалка, чтобы вообще не думать:
+
+- **`start.bat`** — обычный день. Ничего не сносится, контейнеры и данные n8n живут.
+- **`start.bat --install`**  — чистая установка с нуля.
+- **`start.bat --restart`** — только если поменял `docker-compose.yml` или пути монтирования.
+- **`python setup.py --check`** — «а что вообще запущено?» — покажет порты, контейнеры, проект и папку.
+
+Единственное, о чём стоит помнить: если скопируешь проект в **новую папку** и нужны именно её пути вывода — первый раз запусти `start.bat --restart`, дальше снова просто `start.bat`.
+
+Всё, работаем 🚀
+
 ### После запуска
 
 1. В n8n нажмите **+** (создать workflow)
@@ -175,7 +186,7 @@ install.bat
 
 Через 90 минут в `projects/marketing/output/` появятся `глава_001.yaml` … `глава_025.yaml`.
 
-### Предварительные требования (install.bat все проверит)
+### Предварительные требования (start.bat все проверит)
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (для n8n и Crawl4AI)
 - Python 3.11+ (для AI-сервера)
