@@ -215,13 +215,15 @@ if __name__ == "__main__":
     import uvicorn
     log.info("=== Предварительная сборка пула моделей ===")
     t0 = time.perf_counter()
-    warmup = FacetAnalyzer(report=report, provider="all", model=None)
+    warmup = FacetAnalyzer(report=report, provider=os.getenv("AI_PROVIDER", "ollama"), model=os.getenv("AI_MODEL"))
     warmup._ensure_model()
     elapsed = time.perf_counter() - t0
     if warmup.no_models:
         log.warning("НЕ НАЙДЕНО НИ ОДНОЙ РАБОЧЕЙ МОДЕЛИ!")
     else:
+        models_list = [m for _, m in warmup.active_models]
         log.info(f"Пул «all» собран за {elapsed:.1f} сек. Моделей: {len(warmup.active_models)}")
+        log.info(f"Активные модели: {models_list}")
     with _instances_lock:
         _instances[("all", None)] = warmup
     log.info("=== Сервер запущен на порту 8000 ===")

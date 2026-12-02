@@ -30,6 +30,8 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
 
 # ── Динамические пути ──
 ROOT_DIR = Path(__file__).parent.parent.parent.resolve()
+
+
 BASE_DIR = Path(__file__).parent  # <--- ДОБАВИТЬ ВОТ ЭТУ СТРОКУ
 
 def load_env():
@@ -43,12 +45,11 @@ def load_env():
 
 load_env()
 ACTIVE_PROJECT = os.environ.get("ACTIVE_PROJECT", "marketing")
-DATA_DIR = ROOT_DIR / "projects" / ACTIVE_PROJECT / "output"
 CONFIG_PATH = Path(__file__).parent / "config.yaml"
-
 # Куда сохранять
 timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M")
-OUTPUT = DATA_DIR / f"{ACTIVE_PROJECT}_Отчет_4_раздела.docx"
+DATA_DIR = str(ROOT_DIR / "projects" / ACTIVE_PROJECT / "output")
+OUTPUT = os.path.join(DATA_DIR, f"{ACTIVE_PROJECT}_Отчет_4_раздела.docx")
 
 # ── Цвета ────────────────────────────────────────────
 NAVY = RGBColor(0x1F, 0x2A, 0x44)
@@ -567,7 +568,7 @@ def main():
     chapter_names = cfg.get("chapter_names", {})
     section_labels = cfg.get("section_labels", {})
 
-    if not DATA_DIR.exists():
+    if not os.path.exists(DATA_DIR):
         print(f"❌ Каталог данных не найден: {DATA_DIR}")
         sys.exit(1)
 
@@ -582,7 +583,7 @@ def main():
 
     all_chapters = {}
     for num, fname in files.items():
-        secs = parse_yaml_sections(DATA_DIR / fname)
+        secs = parse_yaml_sections(os.path.join(DATA_DIR, fname))
         if not secs:
             continue
         ch_name, ch_desc = chapter_names.get(num, [f"Глава {num}", ""])

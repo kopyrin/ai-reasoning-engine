@@ -64,7 +64,7 @@ def main():
     print()
 
     # [5/12] Docker
-    print("[1/9] Проверяю Docker Desktop...")
+    print("[5/12] Проверяю Docker Desktop...")
     if not run("docker ps", capture=True):
         print("  [!] Docker не запущен. Открываю Docker Desktop...")
         if sys.platform == "win32":
@@ -86,14 +86,14 @@ def main():
             sys.exit(1)
     print("  [+] Docker готов.")
 
-    # [6/12] Python (мы уже в Python, но проверим версию)
+    # [6/12] Python
     print()
-    print("[2/9] Проверяю Python...")
+    print("[6/12] Проверяю Python...")
     print(f"  [+] Python {sys.version.split()[0]}")
 
-    # [3/9] .env
+    # [7/12] .env
     print()
-    print("[3/9] Настраиваю окружение...")
+    print("[7/12] Настраиваю окружение...")
     env_file = ROOT / ".env"
     if not env_file.exists():
         example = ROOT / ".env.example"
@@ -109,9 +109,9 @@ def main():
     else:
         print("  [+] .env уже существует.")
 
-    # [7/12] Python-зависимости
+    # [8/12] Python-зависимости
     print()
-    print("[4/9] Проверяю Python-зависимости AI-сервера...")
+    print("[8/12] Проверяю Python-зависимости AI-сервера...")
     try:
         import fastapi
         print("  [+] Зависимости уже установлены.")
@@ -126,9 +126,9 @@ def main():
         else:
             print("  [!] requirements.txt не найден.")
 
-    # [8/12] Ollama
+    # [9/12] Ollama
     print()
-    print("[8/12] Проверяю Ollama...")
+    print("[9/12] Проверяю Ollama...")
     ollama_path = shutil.which("ollama")
 
     if not ollama_path and sys.platform == "win32":
@@ -147,12 +147,10 @@ def main():
         print("      облачные провайдеры (OpenRouter, Groq, Cloudflare).")
         print("      Установка: https://ollama.com/download")
     else:
-        # Жесткая проверка: запускаем, если не отвечает
         if not check_port("http://localhost:11434/api/tags"):
             print("  [~] Ollama не отвечает. Запускаю в фоне...")
             try:
                 if sys.platform == "win32":
-                    # Запускаем через путь, который нашли
                     subprocess.Popen(
                         [ollama_path, "serve"],
                         creationflags=subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP,
@@ -166,7 +164,6 @@ def main():
                         stderr=subprocess.DEVNULL
                     )
                 
-                # Ждем, пока Ollama поднимется (до 30 секунд)
                 print("  [~] Жду запуска Ollama (до 30 сек)...")
                 ollama_ready = False
                 for i in range(6):
@@ -179,21 +176,17 @@ def main():
                 
                 if not ollama_ready:
                     print("  [!] Ollama не запустилась за 30 сек.")
-                    print("  [!] Попробуйте запустить 'ollama serve' вручную в отдельном окне.")
                     print("  [~] Нажмите Enter, чтобы продолжить (возможно, вы используете облачную модель)...")
                     input()
             except Exception as e:
                 print(f"  [!] Не удалось запустить Ollama автоматически: {e}")
-                print("      Запустите Ollama вручную и нажмите Enter...")
                 input()
         else:
             print("  [+] Ollama уже работает.")
 
-    # [9/12] Docker stack
+    # [10/12] Docker stack
     print()
-    print("[6/9] Запускаю n8n и Crawl4AI в Docker...")
-
-    # 1. Загружаем .env в текущее окружение Python (без сторонних библиотек)
+    print("[10/12] Запускаю n8n и Crawl4AI в Docker...")
     env_path = ROOT / ".env"
     if env_path.exists():
         for line in env_path.read_text(encoding="utf-8").splitlines():
@@ -201,24 +194,19 @@ def main():
             if line and not line.startswith("#") and "=" in line:
                 k, v = line.split("=", 1)
                 os.environ[k.strip()] = v.strip()
-
-    # 2. Убиваем старые контейнеры (на случай если остались от прошлых запусков)
-    print("  [~] Очищаю старые контейнеры...")
+    print("  [~] Останавливаю и удаляю старые контейнеры...")
+    # Принудительно удаляем контейнеры по именам, даже если они не из текущего compose
     run("docker rm -f alles_n8n alles_crawl4ai", capture=True)
-
-    # 3. Останавливаем текущий проект
-    run("docker compose down", capture=True)
-
-    # 4. Запускаем заново
+    run("docker compose down --remove-orphans", capture=True)
+    print("  [~] Запускаю контейнеры...")
     if not run("docker compose up -d"):
         print("  [!] Ошибка запуска docker compose.")
-        print("  [!] Попробуйте выполнить вручную: docker rm -f alles_n8n alles_crawl4ai && docker compose up -d")
         sys.exit(1)
     print("  [+] Контейнеры запущены.")
 
-    # [10/12] Ожидание n8n
+    # [11/12] Ожидание n8n
     print()
-    print("[7/9] Жду готовности n8n...")
+    print("[11/12] Жду готовности n8n...")
     for i in range(24):
         time.sleep(5)
         if check_port("http://localhost:5678/healthz"):
@@ -227,29 +215,31 @@ def main():
         print(f"  [~] n8n запускается... ({(i + 1) * 5}/120 сек)")
     else:
         print("  [!] n8n не запустился за 2 минуты.")
-        print("  [!] Проверьте: docker compose logs n8n")
         sys.exit(1)
 
-    # [11/12] ЗАПУСК AI-СЕРВЕРА
+    # [12/12] ЗАПУСК AI-СЕРВЕРА
     print()
-    print("[8/9] Запускаю AI-сервер локально (порт 8000)...")
     ai_dir = ROOT / "core" / "ai_server"
     
     if not (ai_dir / "ai_server.py").exists():
         print("  [!] ai_server.py не найден в core/ai_server/")
         sys.exit(1)
 
-    if sys.platform == "win32":
-        subprocess.Popen(
-            [sys.executable, "ai_server.py"],
-            cwd=ai_dir,
-            creationflags=subprocess.CREATE_NEW_CONSOLE
-        )
+    if not port_is_free(8000):
+        print("[12/12] AI-сервер уже работает на порту 8000. Пропускаю запуск.")
     else:
-        subprocess.Popen(
-            [sys.executable, "ai_server.py"],
-            cwd=ai_dir
-        )
+        print("[12/12] Запускаю AI-сервер локально (порт 8000)...")
+        if sys.platform == "win32":
+            subprocess.Popen(
+                [sys.executable, "ai_server.py"],
+                cwd=ai_dir,
+                creationflags=subprocess.CREATE_NEW_CONSOLE
+            )
+        else:
+            subprocess.Popen(
+                [sys.executable, "ai_server.py"],
+                cwd=ai_dir
+            )
         
     print("  [~] Жду готовности AI-сервера и сборки пула моделей (до 60 сек)...")
     
@@ -257,7 +247,7 @@ def main():
     import urllib.request
     
     ai_ready = False
-    for i in range(12): # 12 раз по 5 секунд = 60 секунд
+    for i in range(12):
         time.sleep(5)
         try:
             req = urllib.request.urlopen("http://localhost:8000/health", timeout=2)
@@ -268,10 +258,10 @@ def main():
                 ai_ready = True
                 break
             elif data.get("status") == "error":
-                print(f"  [~] Жду модели... ({(i + 1) * 5}/60 сек)")
+                print(f"  [~] Жду сборку моделей... ({(i + 1) * 5}/60 сек)")
                 
         except Exception:
-            pass # Сервер еще запускается
+            pass
             
     if not ai_ready:
         print()
@@ -280,19 +270,16 @@ def main():
         print("  [!] Проверьте:")
         print("      1. Запущена ли Ollama? (http://localhost:11434)")
         print("      2. Скачана ли модель? Выполните: ollama run qwen2.5:7b")
-        print("      3. Или добавьте ключ облачного провайдера в .env (например, OPENROUTER_API_KEY)")
+        print("      3. Или добавьте ключ облачного провайдера в .env")
         print()
-        print("  [~] Установка прервана. Нажмите Enter для выхода...")
+        print("  [~] Запуск прерван. Нажмите Enter для выхода...")
         input()
         sys.exit(1)
 
-    # [12/12] ПРОВЕРКА ПРОЕКТОВ (не создаём, если уже есть)
-    print()
-    print("[9/9] Проверяю проекты...")
-
+    # Проверка проектов (без номера, так как это уже финал)
     projects_dir = ROOT / "projects"
     if not projects_dir.is_dir():
-        print(f"  [!] Каталог {projects_dir} не найден. Создайте его и положите туда проекты.")
+        print(f"  [!] Каталог {projects_dir} не найден.")
         sys.exit(1)
 
     found = []
@@ -302,23 +289,15 @@ def main():
         pj = proj / "project.json"
         if pj.exists():
             found.append(proj.name)
-        else:
-            print(f"  [!] {proj.name}: нет project.json — пропуск")
 
     if not found:
         print("  [!] Не найдено ни одного проекта с project.json.")
         sys.exit(1)
 
-    print(f"  [+] Найдено проектов: {len(found)}")
-    for name in found:
-        print(f"      - {name}")
-
-    # Проверяем, что в активном проекте есть input/
     active = os.getenv("ACTIVE_PROJECT", "marketing")
     active_dir = projects_dir / active
     if not active_dir.is_dir():
         print(f"  [!] Активный проект '{active}' не найден в projects/.")
-        print(f"      Укажите ACTIVE_PROJECT в .env одним из: {', '.join(found)}")
         sys.exit(1)
 
     input_dir = active_dir / "input"
@@ -326,19 +305,14 @@ def main():
         print(f"  [!] В {active}/input/ нет *.txt — workflow нечего выполнять.")
         sys.exit(1)
 
-    print(f"  [+] Активный проект: {active}")
-
     webbrowser.open("http://localhost:5678")
-
 
     print()
     print("=" * 50)
-    print("  УСТАНОВКА ЗАВЕРШЕНА!")
+    print("  ЗАПУСК ЗАВЕРШЕН!")
     print("=" * 50)
     print()
     print("  n8n:         http://localhost:5678")
-    print("  Логин:       admin")
-    print("  Пароль:      admin")
     print("  AI-сервер:   http://localhost:8000")
     print("  Ollama:      http://localhost:11434")
     print()
@@ -347,10 +321,12 @@ def main():
     print("  2. Перетащите файл core/n8n/master_workflow.json в окно")
     print("  3. Нажмите 'Execute Workflow'")
     print()
-    print("  Документация: docs/SCENARIO_GUIDE.md")
     print("=" * 50)
     print()
-    input("Нажмите Enter для выхода...")
+    print("  Нажмите Enter для выхода...")
+    input()
+    # Жесткое завершение, чтобы окно не висело
+    os._exit(0)
 
 
 if __name__ == "__main__":
