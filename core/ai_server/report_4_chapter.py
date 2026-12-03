@@ -561,7 +561,7 @@ def main():
     doc_cfg = cfg.get("document", {})
     doc_title = doc_cfg.get("title", "Отчёт")
     doc_subtitle = doc_cfg.get("subtitle", "")
-    doc_status = doc_cfg.get("status", "Черновик")
+    doc_status = doc_cfg.get("status", "Релиз")
     doc_version = doc_cfg.get("version", "1.0")
 
     sections = cfg.get("sections", [])
